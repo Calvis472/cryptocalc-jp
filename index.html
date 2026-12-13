@@ -664,6 +664,7 @@
             <button id="tf1d" type="button" class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300">日足</button>
           </div>
           <select id="rsiSort" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold bg-white dark:bg-slate-800">
+            <option value="major" selected>メジャー通貨順</option>
             <option value="rsi_asc">RSI 低い順</option>
             <option value="rsi_desc">RSI 高い順</option>
             <option value="dev_asc">200SMA下方乖離順</option>
@@ -1827,7 +1828,9 @@
         lagDiff: Number((p.chg1h - btcObj.chg1h).toFixed(2))
       }));
 
-      if (sortBy === 'rsi_asc') list.sort((a, b) => a.rsi - b.rsi);
+      const MAJOR_ORDER = ['BTC_JPY', 'ETH_JPY', 'XRP_JPY', 'SOL_JPY', 'DOGE_JPY', 'ADA_JPY', 'BCH_JPY', 'LTC_JPY', 'SUI_JPY'];
+      if (sortBy === 'major') list.sort((a, b) => (MAJOR_ORDER.indexOf(a.pair) === -1 ? 99 : MAJOR_ORDER.indexOf(a.pair)) - (MAJOR_ORDER.indexOf(b.pair) === -1 ? 99 : MAJOR_ORDER.indexOf(b.pair)));
+      else if (sortBy === 'rsi_asc') list.sort((a, b) => a.rsi - b.rsi);
       else if (sortBy === 'rsi_desc') list.sort((a, b) => b.rsi - a.rsi);
       else if (sortBy === 'dev_asc') list.sort((a, b) => a.dev200 - b.dev200);
       else if (sortBy === 'lag_asc') list.sort((a, b) => a.lagDiff - b.lagDiff);
