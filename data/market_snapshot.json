@@ -1,0 +1,238 @@
+{
+  "fetched_at_jst": "2026-12-13 09:36 JST",
+  "gmo_spot": {
+    "BTC_JPY": {
+      "ask": 7713299.0,
+      "bid": 7712557.0,
+      "last": 7714985.0,
+      "maker": -0.01,
+      "taker": 0.05
+    },
+    "ETH_JPY": {
+      "ask": 236486.0,
+      "bid": 236296.0,
+      "last": 236487.0,
+      "maker": -0.01,
+      "taker": 0.05
+    },
+    "XRP_JPY": {
+      "ask": 126.271,
+      "bid": 126.229,
+      "last": 126.299,
+      "maker": -0.01,
+      "taker": 0.05
+    },
+    "DOGE_JPY": {
+      "ask": 7.719,
+      "bid": 7.716,
+      "last": 7.719,
+      "maker": -0.03,
+      "taker": 0.09
+    },
+    "SOL_JPY": {
+      "ask": 9273.0,
+      "bid": 9272.0,
+      "last": 9273.0,
+      "maker": -0.03,
+      "taker": 0.09
+    }
+  },
+  "gmo_lev": {
+    "BTC_JPY": {
+      "ask": 7713082.0,
+      "bid": 7710664.0,
+      "last": 7712941.0,
+      "maker": 0.0,
+      "taker": 0.03
+    },
+    "ETH_JPY": {
+      "ask": 236201.0,
+      "bid": 236089.0,
+      "last": 236228.0,
+      "maker": 0.0,
+      "taker": 0.03
+    },
+    "XRP_JPY": {
+      "ask": 126.183,
+      "bid": 126.137,
+      "last": 126.208,
+      "maker": 0.0,
+      "taker": 0.03
+    },
+    "DOGE_JPY": {
+      "ask": 7.715,
+      "bid": 7.714,
+      "last": 7.713,
+      "maker": 0.0,
+      "taker": 0.03
+    },
+    "SOL_JPY": {
+      "ask": 9263.0,
+      "bid": 9257.0,
+      "last": 9257.0,
+      "maker": 0.0,
+      "taker": 0.03
+    }
+  },
+  "bitbank": {
+    "BTC_JPY": {
+      "ask": 7713292.0,
+      "bid": 7712794.0,
+      "last": 7716641.0,
+      "maker": 0.0,
+      "taker": 0.1
+    },
+    "ETH_JPY": {
+      "ask": 236479.0,
+      "bid": 236478.0,
+      "last": 236573.0,
+      "maker": -0.02,
+      "taker": 0.12
+    },
+    "XRP_JPY": {
+      "ask": 126.316,
+      "bid": 126.315,
+      "last": 126.342,
+      "maker": -0.02,
+      "taker": 0.12
+    },
+    "SOL_JPY": {
+      "ask": 9273.7,
+      "bid": 9273.6,
+      "last": 9265.5,
+      "maker": -0.02,
+      "taker": 0.12
+    },
+    "DOGE_JPY": {
+      "ask": 7.725,
+      "bid": 7.724,
+      "last": 7.725,
+      "maker": -0.02,
+      "taker": 0.12
+    }
+  },
+  "bitflyer": {
+    "BTC_JPY": {
+      "ask": 7712720.0,
+      "bid": 7708387.0,
+      "last": 7708969.0,
+      "maker": 0.15,
+      "taker": 0.15
+    },
+    "ETH_JPY": {
+      "ask": 236420.0,
+      "bid": 236144.0,
+      "last": 236410.0,
+      "maker": 0.15,
+      "taker": 0.15
+    },
+    "XRP_JPY": {
+      "ask": 126.34,
+      "bid": 126.22,
+      "last": 126.33,
+      "maker": 0.15,
+      "taker": 0.15
+    }
+  },
+  "rsi_pairs": [
+    {
+      "pair": "BTC_JPY",
+      "name": "Bitcoin",
+      "last": 7710314.0,
+      "rsi1h": 53.1,
+      "rsi4h": 49.6,
+      "rsi1d": 34.9,
+      "dev200": 1.85,
+      "chg1h": 0.22,
+      "chg24h": 1.62
+    },
+    {
+      "pair": "ETH_JPY",
+      "name": "Ethereum",
+      "last": 236228.0,
+      "rsi1h": 52.4,
+      "rsi4h": 50.5,
+      "rsi1d": 37.9,
+      "dev200": 1.55,
+      "chg1h": 0.45,
+      "chg24h": 1.25
+    },
+    {
+      "pair": "XRP_JPY",
+      "name": "XRP",
+      "last": 126.208,
+      "rsi1h": 52.2,
+      "rsi4h": 45.8,
+      "rsi1d": 35.4,
+      "dev200": 0.54,
+      "chg1h": 0.53,
+      "chg24h": 1.11
+    },
+    {
+      "pair": "SOL_JPY",
+      "name": "Solana",
+      "last": 9257.0,
+      "rsi1h": 45.4,
+      "rsi4h": 40.7,
+      "rsi1d": 34.8,
+      "dev200": -3.04,
+      "chg1h": 0.36,
+      "chg24h": 0.33
+    },
+    {
+      "pair": "DOGE_JPY",
+      "name": "Dogecoin",
+      "last": 7.713,
+      "rsi1h": 53.3,
+      "rsi4h": 47.3,
+      "rsi1d": 35.4,
+      "dev200": -0.39,
+      "chg1h": 0.59,
+      "chg24h": 1.3
+    },
+    {
+      "pair": "LTC_JPY",
+      "name": "Litecoin",
+      "last": 6479.0,
+      "rsi1h": 64.9,
+      "rsi4h": 63.5,
+      "rsi1d": 48.8,
+      "dev200": 10.74,
+      "chg1h": 1.44,
+      "chg24h": 3.53
+    },
+    {
+      "pair": "BCH_JPY",
+      "name": "Bitcoin Cash",
+      "last": 30129.0,
+      "rsi1h": 51.8,
+      "rsi4h": 51.6,
+      "rsi1d": 43.0,
+      "dev200": 3.14,
+      "chg1h": 0.67,
+      "chg24h": -0.89
+    },
+    {
+      "pair": "ADA_JPY",
+      "name": "Cardano",
+      "last": 19.89,
+      "rsi1h": 37.5,
+      "rsi4h": 36.3,
+      "rsi1d": 32.0,
+      "dev200": -4.38,
+      "chg1h": -0.89,
+      "chg24h": 0.67
+    },
+    {
+      "pair": "SUI_JPY",
+      "name": "Sui",
+      "last": 93.772,
+      "rsi1h": 49.8,
+      "rsi4h": 47.1,
+      "rsi1d": 36.3,
+      "dev200": -0.74,
+      "chg1h": 0.57,
+      "chg24h": -0.05
+    }
+  ]
+}

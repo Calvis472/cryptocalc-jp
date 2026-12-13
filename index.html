@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoCalc JP | 国内仮想通貨 税金(2028分離課税)・レバレッジ手数料・スプレッド＆RSI比較ツール</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+    }
+    .dark .tab-btn[aria-selected="true"] {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+    .tab-btn[aria-selected="false"] {
+      background-color: #ffffff;
+      color: #475569;
+    }
+    .dark .tab-btn[aria-selected="false"] {
+      background-color: #1e293b;
+      color: #94a3b8;
+    }
+    .tab-btn[aria-selected="false"]:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .dark .tab-btn[aria-selected="false"]:hover {
+      background-color: #334155;
+      color: #f8fafc;
+    }
+    input[type="range"] {
+      accent-color: #2563eb;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
+  <!-- Legal PR & Guardrail Top Bar -->
+  <div class="bg-slate-900 dark:bg-black text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold border border-amber-500/30">PR・広告</span>
+        <span>本サイトは金融庁登録済みの国内暗号資産交換業者の比較情報・広告リンクを含みます。投資助言や個別税務相談ではありません。</span>
+      </div>
+      <button id="openLegalModalTop" type="button" class="underline text-slate-300 hover:text-white whitespace-nowrap">免責事項・規約</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          C
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">CryptoCalc JP</h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">完全無料・登録不要</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">2028年分離課税・0.04%レバ手数料・国内板スプレッド＆RSI統合ツール</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="snapshotBadge">実測データ: 2026-12-13 09:36 JST</span>
+        </span>
+        <button id="btnToggleTheme" type="button" aria-label="ダークモード切替"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold transition">
+          <i id="themeIcon" data-lucide="moon" class="w-3.5 h-3.5"></i>
+          <span id="themeLabel" class="hidden sm:inline">ダーク</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Navigation Tabs (Desktop & Tablet) -->
+    <div class="max-w-6xl mx-auto px-4 pb-3 hidden md:block">
+      <nav role="tablist" aria-label="機能切替タブ" class="grid grid-cols-4 gap-2 bg-slate-100 dark:bg-slate-800/80 p-1.5 rounded-xl">
+        <button id="tab-rsi" role="tab" aria-selected="true" aria-controls="panel-rsi" data-tab="rsi" type="button"
+          class="tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-sm font-semibold transition">
+          <i data-lucide="activity" class="w-4 h-4 shrink-0"></i>
+          <span>RSI＆乖離ボード</span>
+        </button>
+        <button id="tab-spread" role="tab" aria-selected="false" aria-controls="panel-spread" data-tab="spread" type="button"
+          class="tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-sm font-semibold transition">
+          <i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0"></i>
+          <span>国内スプレッド比較</span>
+        </button>
+        <button id="tab-tax" role="tab" aria-selected="false" aria-controls="panel-tax" data-tab="tax" type="button"
+          class="tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-sm font-semibold transition">
+          <i data-lucide="calculator" class="w-4 h-4 shrink-0"></i>
+          <span>税金＆2028判定</span>
+        </button>
+        <button id="tab-lev" role="tab" aria-selected="false" aria-controls="panel-lev" data-tab="lev" type="button"
+          class="tab-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-sm font-semibold transition">
+          <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
+          <span>レバ・0.04%手数料</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 pb-24 md:pb-8">
+
+    <!-- ==================== TAB 1: TAX SIMULATOR ==================== -->
+    <section id="panel-tax" role="tabpanel" aria-labelledby="tab-tax" class="hidden fade-in space-y-6">
+      <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-1 max-w-2xl">
+            <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30">2026年改正所得税法・改正金商法対応</span>
+            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">2028年「分離課税20.315%」vs 現行「総合課税」シミュレーター</h2>
+            <p class="text-xs sm:text-sm text-slate-300">今利確した場合と2028年以降（見込み）の差額・分割利確の最適配分・ふるさと納税上限アップを一括試算します。</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnDownloadTaxCard" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold transition shadow-sm">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Xシェア画像を作成</span>
+            </button>
+            <button id="btnCopyTaxText" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-500 text-xs font-bold transition shadow-sm">
+              <i data-lucide="share-2" class="w-4 h-4"></i>
+              <span>結果をX用にコピー</span>
+            </button>
+            <button id="btnCopyShareUrl" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 text-slate-100 hover:bg-slate-700 border border-slate-700 text-xs font-bold transition">
+              <i data-lucide="link" class="w-4 h-4"></i>
+              <span>試算URL</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Controls -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-5 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-blue-600"></i>
+              <span>条件を入力</span>
+            </h3>
+
+            <!-- Salary -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="taxSalary" class="text-xs font-semibold text-slate-700 dark:text-slate-300">給与年収（額面）</label>
+                <div class="flex items-center gap-1">
+                  <input id="taxSalaryNum" type="number" min="0" max="5000" step="10" value="500"
+                    class="w-24 text-right px-2 py-1 text-sm font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg tabular-nums">
+                  <span class="text-xs text-slate-500 dark:text-slate-400">万円</span>
+                </div>
+              </div>
+              <input id="taxSalary" type="range" min="0" max="3000" step="10" value="500" class="w-full">
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>0万円</span><span>500万円</span><span>1,000万円</span><span>3,000万円</span>
+              </div>
+            </div>
+
+            <!-- Crypto Profit -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="taxProfit" class="text-xs font-semibold text-slate-700 dark:text-slate-300">暗号資産の利益（利確予定額）</label>
+                <div class="flex items-center gap-1">
+                  <input id="taxProfitNum" type="number" min="0" max="10000" step="10" value="300"
+                    class="w-24 text-right px-2 py-1 text-sm font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg tabular-nums">
+                  <span class="text-xs text-slate-500 dark:text-slate-400">万円</span>
+                </div>
+              </div>
+              <input id="taxProfit" type="range" min="10" max="5000" step="10" value="300" class="w-full">
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>10万円</span><span>300万円</span><span>1,000万円</span><span>5,000万円</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" data-profit-preset="100" class="profit-preset px-2.5 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium text-slate-700 dark:text-slate-200">100万</button>
+                <button type="button" data-profit-preset="300" class="profit-preset px-2.5 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium text-slate-700 dark:text-slate-200">300万</button>
+                <button type="button" data-profit-preset="500" class="profit-preset px-2.5 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium text-slate-700 dark:text-slate-200">500万</button>
+                <button type="button" data-profit-preset="1000" class="profit-preset px-2.5 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium text-slate-700 dark:text-slate-200">1,000万</button>
+                <button type="button" data-profit-preset="3000" class="profit-preset px-2.5 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium text-slate-700 dark:text-slate-200">3,000万</button>
+              </div>
+            </div>
+
+            <!-- Extra Deductions -->
+            <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex items-center justify-between">
+                <label for="taxExtraDed" class="text-xs font-semibold text-slate-700 dark:text-slate-300">その他控除（配偶者・扶養・iDeCo等）</label>
+                <div class="flex items-center gap-1">
+                  <input id="taxExtraDed" type="number" min="0" max="500" step="5" value="0"
+                    class="w-20 text-right px-2 py-1 text-sm font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg tabular-nums">
+                  <span class="text-xs text-slate-500 dark:text-slate-400">万円</span>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">※給与所得控除・社会保険料（年収の15%概算）・基礎控除（48万円、高所得時逓減）は自動反映されます。</p>
+            </div>
+
+            <!-- Bracket Headroom Box -->
+            <div class="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 p-3.5 space-y-1">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-amber-900 dark:text-amber-200">
+                <i data-lucide="gauge" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+                <span>現行（総合課税）の税率階段ライン逆算</span>
+              </div>
+              <p id="taxHeadroomText" class="text-xs text-amber-800 dark:text-amber-300/90 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Split Profit-Taking Optimizer (2027 + 2028) -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-indigo-200 dark:border-indigo-800/80 p-5 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-bold text-indigo-900 dark:text-indigo-200 flex items-center gap-1.5">
+                <i data-lucide="split" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+                <span>2027年＋2028年「分割利確」最適化</span>
+              </h3>
+              <button id="btnAutoOptimizeSplit" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition">
+                最適配分を自動セット
+              </button>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-600 dark:text-slate-300">2027年中に利確する割合（総合課税）</span>
+                <span id="splitRatioLabel" class="font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">0%</span>
+              </div>
+              <input id="taxSplitRatio" type="range" min="0" max="100" step="5" value="0" class="w-full">
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80">
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">2027年利確 / 2028年利確</div>
+                <div id="splitAmounts" class="font-bold text-slate-900 dark:text-white tabular-nums mt-0.5">0万 / 300万</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50">
+                <div class="text-[11px] text-indigo-700 dark:text-indigo-300">分割時の合計税額</div>
+                <div id="splitTotalTax" class="font-extrabold text-indigo-700 dark:text-indigo-300 tabular-nums mt-0.5">0円</div>
+              </div>
+            </div>
+            <p id="splitAdviceText" class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Right KPIs & Chart -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Main Savings Highlight -->
+          <div id="taxDiffBanner" class="rounded-2xl border-2 border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wide">2028年以降（国内・分離課税20.315%）との税額差</div>
+              <div id="taxSavingsVal" class="text-3xl sm:text-4xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums mt-1">+0円</div>
+              <p id="taxSavingsSub" class="text-xs text-emerald-800 dark:text-emerald-300/90 mt-1"></p>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-slate-500 dark:text-slate-400">現行の仮想通貨分 実効税率</div>
+              <div id="taxEffRate" class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">0.0%</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">分離課税時は一律 20.315%</div>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Comparison Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-md border border-rose-200 dark:border-rose-800">2026〜2027年 / 海外・DEX</span>
+                <span class="text-[11px] text-slate-400">総合課税（累進）</span>
+              </div>
+              <div class="pt-1">
+                <div class="text-xs text-slate-500 dark:text-slate-400">暗号資産利益にかかる追加税額</div>
+                <div id="taxSogoAmount" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">0円</div>
+              </div>
+              <div class="flex justify-between text-xs pt-2 border-t border-slate-100 dark:border-slate-800">
+                <span class="text-slate-500 dark:text-slate-400">税引後の手取り利益</span>
+                <span id="taxSogoNet" class="font-bold text-slate-800 dark:text-slate-100 tabular-nums">0円</span>
+              </div>
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-500 dark:text-slate-400">適用最高税率（住民税10%込）</span>
+                <span id="taxSogoMarginal" class="font-semibold text-slate-700 dark:text-slate-300 tabular-nums">0%</span>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-blue-200 dark:border-blue-800/80 p-4 shadow-sm space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded-md border border-blue-200 dark:border-blue-800">2028年以降・国内登録業者</span>
+                <span class="text-[11px] text-slate-400">申告分離課税</span>
+              </div>
+              <div class="pt-1">
+                <div class="text-xs text-slate-500 dark:text-slate-400">暗号資産利益にかかる税額（20.315%）</div>
+                <div id="taxBunriAmount" class="text-2xl font-extrabold text-blue-600 dark:text-blue-400 tabular-nums">0円</div>
+              </div>
+              <div class="flex justify-between text-xs pt-2 border-t border-slate-100 dark:border-slate-800">
+                <span class="text-slate-500 dark:text-slate-400">税引後の手取り利益</span>
+                <span id="taxBunriNet" class="font-bold text-slate-800 dark:text-slate-100 tabular-nums">0円</span>
+              </div>
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-500 dark:text-slate-400">損失の繰越控除</span>
+                <span class="font-semibold text-emerald-700 dark:text-emerald-400">3年間繰越（見込み）</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Furusato Nozei Limit Boost Card -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-0.5">
+              <div class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                <i data-lucide="gift" class="w-4 h-4 text-emerald-600"></i>
+                <span>ふるさと納税 上限額アップ目安（現行・総合課税時）</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">雑所得が増えた年は住民税所得割も増えるため、控除上限額が大きく上がります。</p>
+            </div>
+            <div class="flex items-center gap-4 text-right tabular-nums">
+              <div>
+                <div class="text-[10px] text-slate-400">給与のみ目安</div>
+                <div id="furusatoBase" class="text-sm font-bold text-slate-600 dark:text-slate-300">0円</div>
+              </div>
+              <div class="text-slate-400">→</div>
+              <div>
+                <div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">利益合算後の上限</div>
+                <div id="furusatoWith" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">0円</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">利益額ごとの税額比較（総合課税 vs 2028年分離課税）</h3>
+              <span class="text-[11px] text-slate-400">単位：万円</span>
+            </div>
+            <div class="relative h-64">
+              <canvas id="taxChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Legal / PR Contextual CTA -->
+          <div class="bg-slate-100/80 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 text-xs text-slate-600 dark:text-slate-400 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-slate-800 dark:text-slate-200">海外取引所・DEXのまま利確すると分離課税の対象外になる見込みです</div>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">PR</span>
+            </div>
+            <p class="leading-relaxed">2026年成立の改正所得税法・改正金商法では、分離課税（20.315%）の対象は金融庁登録済みの国内業者を通じた「特定暗号資産」に限定される見込みです。正式な施行日・対象銘柄・経過措置は今後の政令・省令で確定します。※本試算は一般的な税率に基づく概算目安であり、確定申告や個別判断は税務署・税理士にご確認ください。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LEVERAGE & 0.04% FEE ==================== -->
+    <section id="panel-lev" role="tabpanel" aria-labelledby="tab-lev" class="hidden fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">レバレッジ・0.04%/日手数料＆ロスカット完全計算機</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">複数銘柄同時保有・0.04%/日累積手数料・強制決済0.5%・現物損益分岐・BTC急落ストレステストを一括試算。</p>
+        </div>
+        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+          <button id="modeExchangeLev" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 dark:bg-blue-600 text-white transition">取引所レバ (建玉50%)</button>
+          <button id="modeCryptoFx" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">暗号資産FX (維持率75%)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Portfolio Builder -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="levMargin" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">口座の預入証拠金（円）</label>
+                <input id="levMargin" type="number" min="10000" step="10000" value="300000"
+                  class="w-full px-3 py-2 text-sm font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-xl tabular-nums">
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="levDays" class="text-xs font-semibold text-slate-700 dark:text-slate-300">保有日数（朝6時またぎ）</label>
+                  <span id="levDaysLabel" class="text-xs font-bold text-blue-600 dark:text-blue-400 tabular-nums">14日</span>
+                </div>
+                <input id="levDays" type="range" min="1" max="90" step="1" value="14" class="w-full mt-1">
+              </div>
+            </div>
+
+            <!-- Add Position Form -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+              <div class="text-xs font-bold text-slate-700 dark:text-slate-300">建玉を追加（2026-12-13実測価格を自動セット）</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <select id="newPosPair" class="px-2.5 py-2 text-xs font-semibold border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800">
+                  <option value="BTC_JPY">BTC/JPY</option>
+                  <option value="ETH_JPY">ETH/JPY</option>
+                  <option value="SOL_JPY">SOL/JPY</option>
+                  <option value="XRP_JPY">XRP/JPY</option>
+                  <option value="DOGE_JPY">DOGE/JPY</option>
+                  <option value="LTC_JPY">LTC/JPY</option>
+                  <option value="BCH_JPY">BCH/JPY</option>
+                  <option value="ADA_JPY">ADA/JPY</option>
+                  <option value="SUI_JPY">SUI/JPY</option>
+                </select>
+                <select id="newPosSide" class="px-2.5 py-2 text-xs font-semibold border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800">
+                  <option value="LONG">買建 (Long)</option>
+                  <option value="SHORT">売建 (Short)</option>
+                </select>
+                <input id="newPosSize" type="number" step="any" min="0.001" value="0.02" placeholder="数量"
+                  class="px-2.5 py-2 text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg tabular-nums">
+                <button id="btnAddPos" type="button" class="px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+                  ＋ 追加
+                </button>
+              </div>
+            </div>
+
+            <!-- Position List -->
+            <div class="space-y-2 pt-2">
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span>保有建玉リスト（最大レバレッジ2倍基準）</span>
+                <button id="btnResetPos" type="button" class="text-blue-600 dark:text-blue-400 hover:underline">初期サンプルに戻す</button>
+              </div>
+              <div id="posListContainer" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Spot vs Leverage Breakeven Card -->
+          <div class="bg-indigo-50 dark:bg-indigo-950/40 rounded-2xl border border-indigo-200 dark:border-indigo-800/70 p-4 space-y-2">
+            <div class="flex items-center gap-2 text-xs font-bold text-indigo-900 dark:text-indigo-200">
+              <i data-lucide="scale" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+              <span>「現物（板）vs レバレッジ vs 販売所」コスト損益分岐チェッカー</span>
+            </div>
+            <p id="breakevenSummary" class="text-xs text-indigo-900 dark:text-indigo-200/90 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Right Leverage KPIs & Cost Chart -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+              <div class="text-xs text-slate-500 dark:text-slate-400">合計建玉評価額 / 実効レバ</div>
+              <div id="levTotalNotional" class="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-1">0円</div>
+              <div id="levEffectiveRatio" class="text-xs font-semibold text-blue-600 dark:text-blue-400 mt-0.5 tabular-nums">実効 0.00倍</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+              <div class="text-xs text-slate-500 dark:text-slate-400">証拠金維持率（必要証拠金比）</div>
+              <div id="levMaintRatio" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums mt-1">0%</div>
+              <div id="levRiskBadge" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">判定</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-rose-200 dark:border-rose-800/70 p-4 shadow-sm">
+              <div class="text-xs text-rose-700 dark:text-rose-300 font-semibold">累積レバ手数料 (0.04%/日)</div>
+              <div id="levCumFee" class="text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums mt-1">0円</div>
+              <div id="levDailyFee" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">1日あたり 0円（年率約14.6%）</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+              <div class="text-xs text-slate-500 dark:text-slate-400">ロスカット時 強制手数料 (0.5%)</div>
+              <div id="levLiqFee" class="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-1">0円</div>
+              <div id="levLiqRuleNote" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">取引所レバ: 建玉ごとに0.5%</div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">保有日数ごとの累積コスト推移（建玉合計ベース）</h3>
+              <span class="text-[11px] text-slate-400">単位：円</span>
+            </div>
+            <div class="relative h-60">
+              <canvas id="levChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BTC Crash Stress Test -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="zap" class="w-4 h-4 text-rose-500"></i>
+              <span>BTC急変ストレステスト（複数建玉の耐久チェック）</span>
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">BTCが急落・急騰したとき、アルト連動（β倍率）込みで各建玉の含み損益とロスカット到達を検証します。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5 gap-0.5">
+              <button type="button" data-shock="-10" class="shock-btn px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300">-10%</button>
+              <button type="button" data-shock="-15" class="shock-btn px-2.5 py-1 rounded-md text-xs font-bold bg-rose-600 text-white">-15%</button>
+              <button type="button" data-shock="-20" class="shock-btn px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300">-20%</button>
+              <button type="button" data-shock="-30" class="shock-btn px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300">-30%</button>
+              <button type="button" data-shock="20" class="shock-btn px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300">+20%</button>
+            </div>
+            <select id="altBetaSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold">
+              <option value="1.0">アルト連動 1.0倍</option>
+              <option value="1.5" selected>アルト連動 1.5倍</option>
+              <option value="2.0">アルト連動 2.0倍</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80">
+            <div class="text-slate-500 dark:text-slate-400">急変時の合計評価損益</div>
+            <div id="stressTotalPnl" class="text-lg font-extrabold tabular-nums mt-0.5">0円</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80">
+            <div class="text-slate-500 dark:text-slate-400">急変後の推定有効証拠金</div>
+            <div id="stressNetEquity" class="text-lg font-extrabold tabular-nums mt-0.5">0円</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80">
+            <div class="text-slate-500 dark:text-slate-400">急変後の口座維持率</div>
+            <div id="stressMaintRatio" class="text-lg font-extrabold tabular-nums mt-0.5">0%</div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                <th class="py-2 pr-3">建玉</th>
+                <th class="py-2 px-2 text-right">想定変動率</th>
+                <th class="py-2 px-2 text-right">急変後レート</th>
+                <th class="py-2 px-2 text-right">評価損益</th>
+                <th class="py-2 pl-2 text-right">耐久判定</th>
+              </tr>
+            </thead>
+            <tbody id="stressTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: LIVE SPREAD & COST ==================== -->
+    <section id="panel-spread" role="tabpanel" aria-labelledby="tab-spread" class="hidden fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">国内取引所 スプレッド＆実質往復コスト比較</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Public API実測スプレッドにMaker/Taker手数料を合算し、本当に安い取引所を自動ソートします。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnDownloadSpreadCard" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>比較画像を作成</span>
+          </button>
+          <button id="btnRefreshLive" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>API再取得を試行</span>
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer transition">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>JSON読込</span>
+            <input id="jsonSnapshotInput" type="file" accept=".json" class="hidden">
+          </label>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-600 dark:text-slate-300">通貨ペア:</span>
+          <div id="spreadPairBtns" class="flex flex-wrap gap-1.5">
+            <button type="button" data-pair="BTC_JPY" class="pair-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">BTC/JPY</button>
+            <button type="button" data-pair="ETH_JPY" class="pair-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200">ETH/JPY</button>
+            <button type="button" data-pair="XRP_JPY" class="pair-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200">XRP/JPY</button>
+            <button type="button" data-pair="SOL_JPY" class="pair-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200">SOL/JPY</button>
+            <button type="button" data-pair="DOGE_JPY" class="pair-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200">DOGE/JPY</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-1.5">
+            <label for="spreadAmount" class="text-xs font-semibold text-slate-600 dark:text-slate-300">取引額:</label>
+            <input id="spreadAmount" type="number" min="1000" step="10000" value="100000"
+              class="w-28 px-2.5 py-1.5 text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg tabular-nums text-right">
+            <span class="text-xs text-slate-500 dark:text-slate-400">円</span>
+          </div>
+          <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5">
+            <button id="orderTaker" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">成行 (Taker)</button>
+            <button id="orderMaker" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300">指値 (Maker)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shock Comparison Card: Sales Office vs Orderbook -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300">取引所（板取引）の最安実質往復コスト</div>
+            <div id="shockBestCost" class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums mt-1">0円</div>
+            <div id="shockBestEx" class="text-xs text-emerald-800 dark:text-emerald-300/90 mt-0.5">計算中...</div>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+            <i data-lucide="trending-down" class="w-6 h-6"></i>
+          </div>
+        </div>
+        <div class="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-rose-800 dark:text-rose-300">販売所（参考スプレッド5.5%想定）で売買した場合</div>
+            <div id="shockShopCost" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums mt-1">5,500円</div>
+            <div id="shockDiffText" class="text-xs text-rose-800 dark:text-rose-300/90 mt-0.5">板取引との差額を計算中...</div>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 flex items-center justify-center shrink-0">
+            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ranking Table -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span id="spreadMetaInfo">計測時刻: 2026-12-13 02:23 JST ｜ 計算式: (Ask - Bid) ÷ 仲値 × 100 + 往復手数料</span>
+          <span class="font-semibold text-slate-700 dark:text-slate-200">実質コスト安い順に自動ソート</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/70 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase border-b border-slate-200 dark:border-slate-800">
+                <th class="py-3 px-4">取引所（国内登録業者）</th>
+                <th class="py-3 px-4 text-right">買気配 (Bid)</th>
+                <th class="py-3 px-4 text-right">売気配 (Ask)</th>
+                <th class="py-3 px-4 text-right">板スプレッド</th>
+                <th class="py-3 px-4 text-right">片道手数料</th>
+                <th class="py-3 px-4 text-right">実質往復コスト</th>
+              </tr>
+            </thead>
+            <tbody id="spreadTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm"></tbody>
+          </table>
+        </div>
+        <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+          ※GMOコイン現物（BTC/ETH/XRP: Maker -0.01% / Taker 0.05%、SOL/DOGE等: -0.03% / 0.09%）、bitbank現物（BTC: Maker 0% / Taker 0.10% ※2026年2月改定後、他銘柄: -0.02% / 0.12%）、bitFlyer Lightning現物（0.15%基準、取引量に応じ0.01〜0.15%）。販売所参考値は2026年10月実測（4.95〜6.23%）に基づく目安です。価格は刻々と変動します。
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: RSI HEATMAP & LAGGARD ==================== -->
+    <section id="panel-rsi" role="tabpanel" aria-labelledby="tab-rsi" class="fade-in space-y-6">
+      <!-- Official 2027 US Macro Event Countdown -->
+      <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4 border border-slate-700">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 text-xs font-bold text-amber-300">
+            <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+            <span>次回 米重要経済指標カウントダウン（Fed / BLS 公式2027年日程）</span>
+          </div>
+          <div id="nextMacroHeadline" class="text-base sm:text-lg font-extrabold tracking-tight">読み込み中...</div>
+          <div id="nextMacroSub" class="text-xs text-slate-300"></div>
+        </div>
+        <div id="upcomingMacroList" class="flex flex-wrap gap-2 text-[11px]"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">国内JPY建て RSI(14)ヒートマップ＆BTC乖離モニター</h2>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">客観データ表示</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">GMOコイン主要9銘柄のRSI(14)・200SMA乖離・BTC対比1時間騰落差を一覧化（売買推奨・投資助言ではありません）。</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5">
+            <button id="tf1h" type="button" class="px-3 py-1.5 rounded-md text-xs font-bold bg-slate-900 dark:bg-blue-600 text-white">1時間足</button>
+            <button id="tf4h" type="button" class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300">4時間足</button>
+            <button id="tf1d" type="button" class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300">日足</button>
+          </div>
+          <select id="rsiSort" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold bg-white dark:bg-slate-800">
+            <option value="rsi_asc">RSI 低い順</option>
+            <option value="rsi_desc">RSI 高い順</option>
+            <option value="dev_asc">200SMA下方乖離順</option>
+            <option value="lag_asc">BTC比 1h出遅れ順</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Heatmap Grid -->
+      <div id="rsiHeatmapGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- BTC Divergence & X Bot Auto-Post Preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <i data-lucide="git-compare" class="w-4 h-4 text-blue-600"></i>
+              <span>BTC対比 1時間騰落差（出遅れ・先行度モニター）</span>
+            </h3>
+            <span id="btcRefBadge" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 tabular-nums">BTC 1h: -0.17%</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                  <th class="py-2 pr-3">銘柄</th>
+                  <th class="py-2 px-2 text-right">1h変動</th>
+                  <th class="py-2 px-2 text-right">BTCとの差</th>
+                  <th class="py-2 pl-2 text-right">200SMA乖離</th>
+                </tr>
+              </thead>
+              <tbody id="laggardTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-slate-900 text-slate-100 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4 border border-slate-800">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-blue-300 flex items-center gap-1.5">
+                <i data-lucide="bot" class="w-4 h-4"></i>
+                <span>X自動投稿BOT 出力プレビュー</span>
+              </span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">金商法準拠・事実データのみ</span>
+            </div>
+            <pre id="xBotPreview" class="text-xs font-sans whitespace-pre-wrap bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 text-slate-200 leading-relaxed"></pre>
+          </div>
+          <button id="btnCopyXBot" type="button" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>X投稿用テキストをコピー</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Fixed Navigation -->
+  <nav aria-label="モバイル下部メニュー" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 grid grid-cols-4 px-1 py-1.5 shadow-lg">
+    <button type="button" data-mobile-tab="rsi" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-bold text-blue-600 dark:text-blue-400">
+      <i data-lucide="activity" class="w-4 h-4 mb-0.5"></i>
+      <span>RSI・指標</span>
+    </button>
+    <button type="button" data-mobile-tab="spread" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+      <i data-lucide="arrow-left-right" class="w-4 h-4 mb-0.5"></i>
+      <span>スプレッド</span>
+    </button>
+    <button type="button" data-mobile-tab="tax" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+      <i data-lucide="calculator" class="w-4 h-4 mb-0.5"></i>
+      <span>税金2028</span>
+    </button>
+    <button type="button" data-mobile-tab="lev" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+      <i data-lucide="shield-alert" class="w-4 h-4 mb-0.5"></i>
+      <span>レバ計算</span>
+    </button>
+  </nav>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-4 py-6 px-4 pb-20 md:pb-6 text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="font-bold text-slate-700 dark:text-slate-200">CryptoCalc JP</span> — 国内暗号資産ユーザー向け無料計算＆客観データツール（Cloudflare Pages対応プロトタイプ）
+      </div>
+      <div class="flex items-center gap-4">
+        <button id="openLegalModalFooter" type="button" class="hover:text-slate-900 dark:hover:text-white underline">免責事項・プライバシーポリシー（外部送信規律）</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal & Privacy Modal -->
+  <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4 max-h-[85vh] overflow-y-auto border border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">免責事項・PR表記・プライバシーポリシー</h3>
+        <button id="closeLegalModal" type="button" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div>
+          <div class="font-bold text-slate-800 dark:text-slate-100 mb-1">1. 投資助言ではない旨（改正金融商品取引法関連）</div>
+          <p>本サイトの価格・スプレッド・RSI・移動平均乖離率等の表示は、各国内暗号資産交換業者の公開APIデータに基づく客観的な事実情報の整理・可視化を目的としており、特定の暗号資産の売買推奨・投資助言・勧誘を行うものではありません。</p>
+        </div>
+        <div>
+          <div class="font-bold text-slate-800 dark:text-slate-100 mb-1">2. 税金シミュレーションの免責（税理士法関連）</div>
+          <p>税金シミュレーターの結果は一般的な税率・控除式に基づく概算の目安であり、正確な税額を保証するものではありません。2028年以降の申告分離課税（20.315%）に関する試算は2026年成立の改正法に基づく見込みであり、正式な施行日・対象範囲・経過措置は政令・省令で確定します。個別の確定申告・税務判断は必ず所轄の税務署または税理士にご相談ください。</p>
+        </div>
+        <div>
+          <div class="font-bold text-slate-800 dark:text-slate-100 mb-1">3. 広告・PR表記（景品表示法・ステマ規制）</div>
+          <p>本サイトでは金融庁登録済みの国内暗号資産交換業者に限定して紹介・アフィリエイト広告を掲載する場合があります。無登録の海外取引所の勧誘は行いません。</p>
+        </div>
+        <div>
+          <div class="font-bold text-slate-800 dark:text-slate-100 mb-1">4. 外部送信規律・データ保存（電気通信事業法）</div>
+          <p>本プロトタイプでは入力値の一部をお使いのブラウザ内（localStorage）にのみ保存し、個人情報を外部サーバーへ送信しません。本番公開時にアクセス解析やアフィリエイト計測タグを導入する場合は、送信先事業者・送信情報・利用目的を本ポリシーへ明記します。</p>
+        </div>
+      </div>
+      <div class="pt-2 flex justify-end">
+        <button id="closeLegalModalBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-blue-600 text-white text-xs font-bold hover:opacity-90">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Canvas for X Share Card Export -->
+  <canvas id="shareCardCanvas" width="1200" height="630" class="hidden"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-16 md:bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-blue-600 text-white text-xs font-semibold shadow-lg transition"></div>
+
+  <script>
+    // ==================== GROUNDED REAL DATA SNAPSHOT (2026-12-13 02:23 JST) ====================
+    let MARKET_SNAPSHOT = {
+      "fetched_at_jst": "2026-12-13 09:36 JST",
+      "gmo_spot": {
+        "BTC_JPY": {
+          "ask": 7713299.0,
+          "bid": 7712557.0,
+          "last": 7714985.0,
+          "maker": -0.01,
+          "taker": 0.05
+        },
+        "ETH_JPY": {
+          "ask": 236486.0,
+          "bid": 236296.0,
+          "last": 236487.0,
+          "maker": -0.01,
+          "taker": 0.05
+        },
+        "XRP_JPY": {
+          "ask": 126.271,
+          "bid": 126.229,
+          "last": 126.299,
+          "maker": -0.01,
+          "taker": 0.05
+        },
+        "DOGE_JPY": {
+          "ask": 7.719,
+          "bid": 7.716,
+          "last": 7.719,
+          "maker": -0.03,
+          "taker": 0.09
+        },
+        "SOL_JPY": {
+          "ask": 9273.0,
+          "bid": 9272.0,
+          "last": 9273.0,
+          "maker": -0.03,
+          "taker": 0.09
+        }
+      },
+      "gmo_lev": {
+        "BTC_JPY": {
+          "ask": 7713082.0,
+          "bid": 7710664.0,
+          "last": 7712941.0,
+          "maker": 0.0,
+          "taker": 0.03
+        },
+        "ETH_JPY": {
+          "ask": 236201.0,
+          "bid": 236089.0,
+          "last": 236228.0,
+          "maker": 0.0,
+          "taker": 0.03
+        },
+        "XRP_JPY": {
+          "ask": 126.183,
+          "bid": 126.137,
+          "last": 126.208,
+          "maker": 0.0,
+          "taker": 0.03
+        },
+        "DOGE_JPY": {
+          "ask": 7.715,
+          "bid": 7.714,
+          "last": 7.713,
+          "maker": 0.0,
+          "taker": 0.03
+        },
+        "SOL_JPY": {
+          "ask": 9263.0,
+          "bid": 9257.0,
+          "last": 9257.0,
+          "maker": 0.0,
+          "taker": 0.03
+        }
+      },
+      "bitbank": {
+        "BTC_JPY": {
+          "ask": 7713292.0,
+          "bid": 7712794.0,
+          "last": 7716641.0,
+          "maker": 0.0,
+          "taker": 0.1
+        },
+        "ETH_JPY": {
+          "ask": 236479.0,
+          "bid": 236478.0,
+          "last": 236573.0,
+          "maker": -0.02,
+          "taker": 0.12
+        },
+        "XRP_JPY": {
+          "ask": 126.316,
+          "bid": 126.315,
+          "last": 126.342,
+          "maker": -0.02,
+          "taker": 0.12
+        },
+        "SOL_JPY": {
+          "ask": 9273.7,
+          "bid": 9273.6,
+          "last": 9265.5,
+          "maker": -0.02,
+          "taker": 0.12
+        },
+        "DOGE_JPY": {
+          "ask": 7.725,
+          "bid": 7.724,
+          "last": 7.725,
+          "maker": -0.02,
+          "taker": 0.12
+        }
+      },
+      "bitflyer": {
+        "BTC_JPY": {
+          "ask": 7712720.0,
+          "bid": 7708387.0,
+          "last": 7708969.0,
+          "maker": 0.15,
+          "taker": 0.15
+        },
+        "ETH_JPY": {
+          "ask": 236420.0,
+          "bid": 236144.0,
+          "last": 236410.0,
+          "maker": 0.15,
+          "taker": 0.15
+        },
+        "XRP_JPY": {
+          "ask": 126.34,
+          "bid": 126.22,
+          "last": 126.33,
+          "maker": 0.15,
+          "taker": 0.15
+        }
+      },
+      "rsi_pairs": [
+        {
+          "pair": "BTC_JPY",
+          "name": "Bitcoin",
+          "last": 7710314.0,
+          "rsi1h": 53.1,
+          "rsi4h": 49.6,
+          "rsi1d": 34.9,
+          "dev200": 1.85,
+          "chg1h": 0.22,
+          "chg24h": 1.62
+        },
+        {
+          "pair": "ETH_JPY",
+          "name": "Ethereum",
+          "last": 236228.0,
+          "rsi1h": 52.4,
+          "rsi4h": 50.5,
+          "rsi1d": 37.9,
+          "dev200": 1.55,
+          "chg1h": 0.45,
+          "chg24h": 1.25
+        },
+        {
+          "pair": "XRP_JPY",
+          "name": "XRP",
+          "last": 126.208,
+          "rsi1h": 52.2,
+          "rsi4h": 45.8,
+          "rsi1d": 35.4,
+          "dev200": 0.54,
+          "chg1h": 0.53,
+          "chg24h": 1.11
+        },
+        {
+          "pair": "SOL_JPY",
+          "name": "Solana",
+          "last": 9257.0,
+          "rsi1h": 45.4,
+          "rsi4h": 40.7,
+          "rsi1d": 34.8,
+          "dev200": -3.04,
+          "chg1h": 0.36,
+          "chg24h": 0.33
+        },
+        {
+          "pair": "DOGE_JPY",
+          "name": "Dogecoin",
+          "last": 7.713,
+          "rsi1h": 53.3,
+          "rsi4h": 47.3,
+          "rsi1d": 35.4,
+          "dev200": -0.39,
+          "chg1h": 0.59,
+          "chg24h": 1.3
+        },
+        {
+          "pair": "LTC_JPY",
+          "name": "Litecoin",
+          "last": 6479.0,
+          "rsi1h": 64.9,
+          "rsi4h": 63.5,
+          "rsi1d": 48.8,
+          "dev200": 10.74,
+          "chg1h": 1.44,
+          "chg24h": 3.53
+        },
+        {
+          "pair": "BCH_JPY",
+          "name": "Bitcoin Cash",
+          "last": 30129.0,
+          "rsi1h": 51.8,
+          "rsi4h": 51.6,
+          "rsi1d": 43.0,
+          "dev200": 3.14,
+          "chg1h": 0.67,
+          "chg24h": -0.89
+        },
+        {
+          "pair": "ADA_JPY",
+          "name": "Cardano",
+          "last": 19.89,
+          "rsi1h": 37.5,
+          "rsi4h": 36.3,
+          "rsi1d": 32.0,
+          "dev200": -4.38,
+          "chg1h": -0.89,
+          "chg24h": 0.67
+        },
+        {
+          "pair": "SUI_JPY",
+          "name": "Sui",
+          "last": 93.772,
+          "rsi1h": 49.8,
+          "rsi4h": 47.1,
+          "rsi1d": 36.3,
+          "dev200": -0.74,
+          "chg1h": 0.57,
+          "chg24h": -0.05
+        }
+      ]
+    };
+
+    // Official 2027 US Macro Events (UTC) from Fed & BLS schedules
+    const MACRO_EVENTS_UTC = [
+      { utc: '2027-01-08T13:30:00Z', name: '米雇用統計 (NFP)' },
+      { utc: '2027-01-13T13:30:00Z', name: '米CPI (消費者物価指数)' },
+      { utc: '2027-01-27T19:00:00Z', name: 'FOMC 政策金利発表' },
+      { utc: '2027-02-05T13:30:00Z', name: '米雇用統計 (NFP)' },
+      { utc: '2027-02-11T13:30:00Z', name: '米CPI (消費者物価指数)' },
+      { utc: '2027-03-05T13:30:00Z', name: '米雇用統計 (NFP)' },
+      { utc: '2027-03-10T13:30:00Z', name: '米CPI (消費者物価指数)' },
+      { utc: '2027-03-17T18:00:00Z', name: 'FOMC 政策金利発表' },
+      { utc: '2027-04-02T12:30:00Z', name: '米雇用統計 (NFP)' },
+      { utc: '2027-04-13T12:30:00Z', name: '米CPI (消費者物価指数)' },
+      { utc: '2027-04-28T18:00:00Z', name: 'FOMC 政策金利発表' },
+      { utc: '2027-05-07T12:30:00Z', name: '米雇用統計 (NFP)' },
+      { utc: '2027-05-12T12:30:00Z', name: '米CPI (消費者物価指数)' },
+      { utc: '2027-06-04T12:30:00Z', name: '米雇用統計 (NFP)' },
+      { utc: '2027-06-09T18:00:00Z', name: 'FOMC 政策金利発表' },
+      { utc: '2027-06-10T12:30:00Z', name: '米CPI (消費者物価指数)' }
+    ];
+
+    const PAIR_DEFAULT_PRICES = {};
+    MARKET_SNAPSHOT.rsi_pairs.forEach(p => { PAIR_DEFAULT_PRICES[p.pair] = p.last; });
+
+    function getCoinIcon(pair, size = 28) {
+      const sym = (pair || '').split('_')[0];
+      const map = {
+        BTC: {
+          bg: '#F7931A',
+          inner: '<text x="16" y="22" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" font-family="Inter,sans-serif">₿</text>'
+        },
+        ETH: {
+          bg: '#627EEA',
+          inner: '<polygon points="16,5 9.5,16.2 16,20 22.5,16.2" fill="#fff" opacity="0.95"/><polygon points="16,27 9.5,17.8 16,21.5 22.5,17.8" fill="#fff" opacity="0.75"/>'
+        },
+        XRP: {
+          bg: '#23292F',
+          inner: '<path d="M9.5 10.5L14 15c1.1 1.1 2.9 1.1 4 0l4.5-4.5M9.5 21.5L14 17c1.1-1.1 2.9-1.1 4 0l4.5 4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>'
+        },
+        SOL: {
+          bg: '#141726',
+          inner: '<polygon points="9,11.5 20.5,11.5 23,8.8 11.5,8.8" fill="#14F195"/><polygon points="23,17.3 11.5,17.3 9,14.6 20.5,14.6" fill="#00C2FF"/><polygon points="9,23.2 20.5,23.2 23,20.5 11.5,20.5" fill="#9945FF"/>'
+        },
+        DOGE: {
+          bg: '#C2A633',
+          inner: '<text x="16" y="22" text-anchor="middle" fill="#fff" font-size="17" font-weight="800" font-family="Inter,sans-serif">Ð</text>'
+        },
+        LTC: {
+          bg: '#345D9D',
+          inner: '<text x="16" y="22" text-anchor="middle" fill="#fff" font-size="17" font-weight="800" font-family="Inter,sans-serif">Ł</text>'
+        },
+        BCH: {
+          bg: '#0AC18E',
+          inner: '<text x="16" y="22" text-anchor="middle" fill="#fff" font-size="17" font-weight="800" font-family="Inter,sans-serif" transform="rotate(-12 16 16)">₿</text>'
+        },
+        ADA: {
+          bg: '#0033AD',
+          inner: '<circle cx="16" cy="16" r="2.6" fill="#fff"/><circle cx="16" cy="9.5" r="1.6" fill="#fff"/><circle cx="16" cy="22.5" r="1.6" fill="#fff"/><circle cx="10.4" cy="12.8" r="1.6" fill="#fff"/><circle cx="21.6" cy="12.8" r="1.6" fill="#fff"/><circle cx="10.4" cy="19.2" r="1.6" fill="#fff"/><circle cx="21.6" cy="19.2" r="1.6" fill="#fff"/>'
+        },
+        SUI: {
+          bg: '#4DA2FF',
+          inner: '<path d="M16 7.5C16 7.5 10.5 14.3 10.5 18.5a5.5 5.5 0 0 0 11 0C21.5 14.3 16 7.5 16 7.5z" fill="#fff" opacity="0.95"/><path d="M13.5 18.8c0 1.4 1.1 2.5 2.5 2.5" stroke="#4DA2FF" stroke-width="1.6" stroke-linecap="round" fill="none"/>'
+        }
+      };
+      const cfg = map[sym] || { bg: '#475569', inner: `<text x="16" y="21" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">${sym.slice(0,3)}</text>` };
+      return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" class="shrink-0 rounded-full shadow-sm" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="${cfg.bg}"/>${cfg.inner}</svg>`;
+    }
+
+    // ==================== STATE ====================
+    let activeTab = 'rsi';
+    let isDark = false;
+    let taxChartInst = null;
+    let levChartInst = null;
+
+    let levMode = 'exchange'; // 'exchange' | 'fx'
+    let stressShockPct = -15;
+    let positions = [
+      { id: 1, pair: 'BTC_JPY', side: 'LONG', size: 0.025, entry: 7727995 },
+      { id: 2, pair: 'SOL_JPY', side: 'LONG', size: 20, entry: 9312 }
+    ];
+    let nextPosId = 3;
+
+    let spreadPair = 'BTC_JPY';
+    let spreadOrderType = 'taker'; // 'taker' | 'maker'
+    let rsiTimeframe = '1h'; // '1h' | '4h'
+
+    // ==================== UTILITIES ====================
+    function fmtYen(n) {
+      if (!isFinite(n)) return '0円';
+      return Math.round(n).toLocaleString('ja-JP') + '円';
+    }
+    function fmtPrice(n) {
+      if (!isFinite(n)) return '-';
+      if (n >= 1000) return Math.round(n).toLocaleString('ja-JP');
+      if (n >= 10) return n.toFixed(3);
+      return n.toFixed(4);
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('クリップボードにコピーしました')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('クリップボードにコピーしました');
+      } catch (e) {
+        showToast('コピーに失敗しました');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function applyTheme(dark) {
+      isDark = dark;
+      document.documentElement.classList.toggle('dark', dark);
+      const lbl = document.getElementById('themeLabel');
+      const icon = document.getElementById('themeIcon');
+      if (lbl) lbl.textContent = dark ? 'ライト' : 'ダーク';
+      if (icon) icon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
+      if (window.lucide) lucide.createIcons();
+      try { localStorage.setItem('ccjp_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      if (activeTab === 'tax') renderTax();
+      if (activeTab === 'lev') renderPositions();
+    }
+
+    function getChartColors() {
+      return isDark
+        ? { grid: '#1e293b', tick: '#94a3b8', legend: '#cbd5e1' }
+        : { grid: '#f1f5f9', tick: '#64748b', legend: '#334155' };
+    }
+
+    // ==================== TAB 1: TAX ENGINE ====================
+    function calcSalaryDeduction(salaryYen) {
+      if (salaryYen <= 1625000) return 550000;
+      if (salaryYen <= 1800000) return salaryYen * 0.4 - 100000;
+      if (salaryYen <= 3600000) return salaryYen * 0.3 + 80000;
+      if (salaryYen <= 6600000) return salaryYen * 0.2 + 440000;
+      if (salaryYen <= 8500000) return salaryYen * 0.1 + 1100000;
+      return 1950000;
+    }
+
+    function calcBasicDeduction(totalIncomeYen) {
+      if (totalIncomeYen <= 24000000) return 480000;
+      if (totalIncomeYen <= 24500000) return 320000;
+      if (totalIncomeYen <= 25000000) return 160000;
+      return 0;
+    }
+
+    const TAX_BRACKETS = [
+      { limit: 1949000, rate: 0.05, ded: 0 },
+      { limit: 3299000, rate: 0.10, ded: 97500 },
+      { limit: 6949000, rate: 0.20, ded: 427500 },
+      { limit: 8999000, rate: 0.23, ded: 636000 },
+      { limit: 17999000, rate: 0.33, ded: 1536000 },
+      { limit: 39999000, rate: 0.40, ded: 2796000 },
+      { limit: Infinity, rate: 0.45, ded: 4796000 }
+    ];
+
+    function calcNationalAndResidentTax(taxableYen) {
+      const t = Math.max(0, Math.floor(taxableYen / 1000) * 1000);
+      if (t <= 0) return { total: 0, rate: 0.05 };
+      const b = TAX_BRACKETS.find(x => t <= x.limit) || TAX_BRACKETS[TAX_BRACKETS.length - 1];
+      const incomeTax = (t * b.rate - b.ded) * 1.021;
+      const residentTax = t * 0.10;
+      return { total: incomeTax + residentTax, rate: b.rate };
+    }
+
+    function calcFurusatoLimit(taxableYen, marginalRate) {
+      if (taxableYen <= 0) return 0;
+      const resTax = taxableYen * 0.10;
+      const denom = Math.max(0.4, 0.90 - marginalRate * 1.021);
+      return Math.floor((resTax * 0.20) / denom + 2000);
+    }
+
+    function computeCryptoTaxScenario(salaryMan, profitMan, extraDedMan) {
+      const salary = Math.max(0, salaryMan) * 10000;
+      const profit = Math.max(0, profitMan) * 10000;
+      const extraDed = Math.max(0, extraDedMan) * 10000;
+
+      const salIncome = Math.max(0, salary - calcSalaryDeduction(salary));
+      const socialIns = Math.min(salary * 0.15, 1650000);
+
+      const baseTotalInc = salIncome;
+      const baseTaxable = Math.max(0, baseTotalInc - socialIns - calcBasicDeduction(baseTotalInc) - extraDed);
+      const baseTax = calcNationalAndResidentTax(baseTaxable);
+
+      const withTotalInc = salIncome + profit;
+      const withTaxable = Math.max(0, withTotalInc - socialIns - calcBasicDeduction(withTotalInc) - extraDed);
+      const withTax = calcNationalAndResidentTax(withTaxable);
+
+      const sogoCryptoTax = Math.max(0, withTax.total - baseTax.total);
+      const bunriCryptoTax = profit * 0.20315;
+      const diff = sogoCryptoTax - bunriCryptoTax;
+
+      const curBracket = TAX_BRACKETS.find(x => baseTaxable <= x.limit) || TAX_BRACKETS[TAX_BRACKETS.length - 1];
+      const headroom = isFinite(curBracket.limit) ? Math.max(0, curBracket.limit - baseTaxable) : null;
+
+      const furusatoBase = calcFurusatoLimit(baseTaxable, baseTax.rate);
+      const furusatoWith = calcFurusatoLimit(withTaxable, withTax.rate);
+
+      return {
+        profit,
+        baseTaxable,
+        sogoCryptoTax,
+        sogoNet: profit - sogoCryptoTax,
+        sogoMarginalPct: Math.round((withTax.rate * 1.021 + 0.10) * 1000) / 10,
+        effRatePct: profit > 0 ? (sogoCryptoTax / profit) * 100 : 0,
+        bunriCryptoTax,
+        bunriNet: profit - bunriCryptoTax,
+        diff,
+        curBracketRatePct: Math.round((curBracket.rate + 0.10) * 100),
+        headroom,
+        furusatoBase,
+        furusatoWith
+      };
+    }
+
+    function renderSplitOptimizer(sal, prof, ext, fullSogoTax, fullBunriTax) {
+      const ratio = parseInt(document.getElementById('taxSplitRatio').value, 10) || 0;
+      document.getElementById('splitRatioLabel').textContent = ratio + '%';
+
+      const p2027 = Math.round(prof * (ratio / 100));
+      const p2028 = Math.max(0, prof - p2027);
+      const tax2027 = computeCryptoTaxScenario(sal, p2027, ext).sogoCryptoTax;
+      const tax2028 = p2028 * 10000 * 0.20315;
+      const combinedTax = tax2027 + tax2028;
+
+      document.getElementById('splitAmounts').textContent = `${p2027.toLocaleString()}万 / ${p2028.toLocaleString()}万`;
+      document.getElementById('splitTotalTax').textContent = fmtYen(combinedTax);
+
+      const saveVs2027 = fullSogoTax - combinedTax;
+      const saveVs2028 = fullBunriTax - combinedTax;
+      const adviceEl = document.getElementById('splitAdviceText');
+      if (saveVs2028 > 500) {
+        adviceEl.textContent = `全額2028年待ちよりさらに ${fmtYen(saveVs2028)} 節税できます（低税率帯を2027年に使い切る戦略）。全額2027年利確と比べると ${fmtYen(saveVs2027)} の差です。`;
+      } else if (saveVs2027 > 500) {
+        adviceEl.textContent = `全額2027年利確より ${fmtYen(saveVs2027)} 節税できます。税率を最小化するなら「最適配分を自動セット」を押してみてください。`;
+      } else {
+        adviceEl.textContent = `この配分では全額2028年分離課税とほぼ同等か割高です。「最適配分を自動セット」で最安ラインを確認できます。`;
+      }
+    }
+
+    function autoOptimizeSplit() {
+      const sal = parseFloat(document.getElementById('taxSalaryNum').value) || 0;
+      const prof = parseFloat(document.getElementById('taxProfitNum').value) || 0;
+      const ext = parseFloat(document.getElementById('taxExtraDed').value) || 0;
+      let bestRatio = 0;
+      let bestTax = Infinity;
+      for (let r = 0; r <= 100; r += 5) {
+        const p27 = Math.round(prof * (r / 100));
+        const p28 = Math.max(0, prof - p27);
+        const total = computeCryptoTaxScenario(sal, p27, ext).sogoCryptoTax + p28 * 10000 * 0.20315;
+        if (total < bestTax) {
+          bestTax = total;
+          bestRatio = r;
+        }
+      }
+      document.getElementById('taxSplitRatio').value = bestRatio;
+      renderTax();
+      showToast(`税額最小の配分（2027年 ${bestRatio}% / 2028年 ${100 - bestRatio}%）をセットしました`);
+    }
+
+    function renderTax() {
+      const sal = parseFloat(document.getElementById('taxSalaryNum').value) || 0;
+      const prof = parseFloat(document.getElementById('taxProfitNum').value) || 0;
+      const ext = parseFloat(document.getElementById('taxExtraDed').value) || 0;
+
+      const r = computeCryptoTaxScenario(sal, prof, ext);
+
+      document.getElementById('taxSogoAmount').textContent = fmtYen(r.sogoCryptoTax);
+      document.getElementById('taxSogoNet').textContent = fmtYen(r.sogoNet);
+      document.getElementById('taxSogoMarginal').textContent = r.sogoMarginalPct.toFixed(1) + '%';
+      document.getElementById('taxBunriAmount').textContent = fmtYen(r.bunriCryptoTax);
+      document.getElementById('taxBunriNet').textContent = fmtYen(r.bunriNet);
+      document.getElementById('taxEffRate').textContent = r.effRatePct.toFixed(1) + '%';
+      document.getElementById('furusatoBase').textContent = fmtYen(r.furusatoBase);
+      document.getElementById('furusatoWith').textContent = fmtYen(r.furusatoWith);
+
+      const banner = document.getElementById('taxDiffBanner');
+      const diffEl = document.getElementById('taxSavingsVal');
+      const subEl = document.getElementById('taxSavingsSub');
+
+      if (r.diff >= 0) {
+        banner.className = 'rounded-2xl border-2 border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-5 flex flex-wrap items-center justify-between gap-4';
+        diffEl.className = 'text-3xl sm:text-4xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums mt-1';
+        diffEl.textContent = '+' + fmtYen(r.diff) + ' 節税';
+        subEl.textContent = '2028年以降の国内・分離課税（20.315%）の方が手取りが多くなります。';
+      } else {
+        banner.className = 'rounded-2xl border-2 border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 p-5 flex flex-wrap items-center justify-between gap-4';
+        diffEl.className = 'text-3xl sm:text-4xl font-extrabold text-blue-700 dark:text-blue-400 tabular-nums mt-1';
+        diffEl.textContent = fmtYen(Math.abs(r.diff)) + ' 現行有利';
+        subEl.textContent = '所得水準が低いため、現行の総合課税（実効' + r.effRatePct.toFixed(1) + '%）の方が分離課税20.315%より低税率です。';
+      }
+
+      const headroomEl = document.getElementById('taxHeadroomText');
+      if (r.headroom !== null) {
+        headroomEl.textContent = `現在の給与ベースの概算課税所得は ${fmtYen(r.baseTaxable)} です。次の所得税率階段へ上がるまで残り約 ${fmtYen(r.headroom)} の余裕があります（現行限界税率目安: ${r.curBracketRatePct}%）。`;
+      } else {
+        headroomEl.textContent = `現在の給与ベースで最高税率区分（55%帯）に到達しているため、利益はすべて最大税率帯が適用される見込みです。`;
+      }
+
+      renderSplitOptimizer(sal, prof, ext, r.sogoCryptoTax, r.bunriCryptoTax);
+
+      // Update Chart
+      const sampleProfits = [100, 300, 500, 1000, 3000];
+      const sogoData = sampleProfits.map(p => Math.round(computeCryptoTaxScenario(sal, p, ext).sogoCryptoTax / 10000));
+      const bunriData = sampleProfits.map(p => Math.round(computeCryptoTaxScenario(sal, p, ext).bunriCryptoTax / 10000));
+      const cc = getChartColors();
+
+      const ctx = document.getElementById('taxChart').getContext('2d');
+      if (taxChartInst) taxChartInst.destroy();
+      taxChartInst = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: sampleProfits.map(p => p.toLocaleString() + '万円'),
+          datasets: [
+            { label: '現行・総合課税 (万円)', data: sogoData, backgroundColor: '#f43f5e', borderRadius: 6 },
+            { label: '2028年予定・分離課税20.315% (万円)', data: bunriData, backgroundColor: '#2563eb', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 }, color: cc.legend } } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: cc.grid }, ticks: { color: cc.tick } },
+            x: { grid: { display: false }, ticks: { color: cc.tick } }
+          }
+        }
+      });
+
+      try {
+        localStorage.setItem('ccjp_tax', JSON.stringify({ sal, prof, ext, split: parseInt(document.getElementById('taxSplitRatio').value, 10) || 0 }));
+      } catch (e) {}
+    }
+
+    function exportTaxShareCard() {
+      const sal = parseFloat(document.getElementById('taxSalaryNum').value) || 0;
+      const prof = parseFloat(document.getElementById('taxProfitNum').value) || 0;
+      const ext = parseFloat(document.getElementById('taxExtraDed').value) || 0;
+      const r = computeCryptoTaxScenario(sal, prof, ext);
+
+      const c = document.getElementById('shareCardCanvas');
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 1200, 630);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(1, '#1e3a8a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText('CryptoCalc JP ｜ 2028年 暗号資産・申告分離課税シミュレーター', 60, 75);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.fillText(`年収 ${sal.toLocaleString()}万円 × 暗号資産利益 ${prof.toLocaleString()}万円`, 60, 145);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillRect(60, 185, 1080, 210);
+      ctx.strokeStyle = r.diff >= 0 ? '#34d399' : '#60a5fa';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(60, 185, 1080, 210);
+
+      ctx.fillStyle = r.diff >= 0 ? '#6ee7b7' : '#93c5fd';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText(r.diff >= 0 ? '2028年以降（国内・分離課税20.315%）との税額差' : '現行（総合課税）との税額差', 100, 245);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 74px sans-serif';
+      ctx.fillText(r.diff >= 0 ? `+${fmtYen(r.diff)} 節税` : `${fmtYen(Math.abs(r.diff))} 現行有利`, 100, 345);
+
+      ctx.fillStyle = '#fda4af';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText(`現行（総合課税 / 海外・DEX）税額: ${fmtYen(r.sogoCryptoTax)}`, 60, 465);
+
+      ctx.fillStyle = '#93c5fd';
+      ctx.fillText(`2028年以降（国内・分離20.315%）税額: ${fmtYen(r.bunriCryptoTax)}`, 60, 515);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('※一般的な税率に基づく概算目安（2026年改正法ベース）。正確な税額は税務署・税理士へご確認ください。', 60, 585);
+
+      const url = c.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cryptocalc_tax_${prof}man.png`;
+      a.click();
+      showToast('Xシェア用サマリー画像をダウンロードしました');
+    }
+
+    // ==================== TAB 2: LEVERAGE & STRESS TEST ====================
+    function renderStressTest(margin, totalNotional) {
+      const beta = parseFloat(document.getElementById('altBetaSelect').value) || 1.5;
+      const tbody = document.getElementById('stressTableBody');
+      if (positions.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-4 text-center text-slate-400">建玉がありません</td></tr>';
+        document.getElementById('stressTotalPnl').textContent = '0円';
+        document.getElementById('stressNetEquity').textContent = fmtYen(margin);
+        document.getElementById('stressMaintRatio').textContent = '-';
+        return;
+      }
+
+      let totalPnl = 0;
+      const rowsHtml = positions.map(p => {
+        const movePct = p.pair === 'BTC_JPY' ? stressShockPct : stressShockPct * beta;
+        const shockedPrice = Math.max(0.0001, p.entry * (1 + movePct / 100));
+        const pnl = p.side === 'LONG' ? (shockedPrice - p.entry) * p.size : (p.entry - shockedPrice) * p.size;
+        totalPnl += pnl;
+
+        const liqPrice = p.side === 'LONG' ? p.entry * 0.75 : p.entry * 1.25;
+        const isLiqHit = levMode === 'exchange'
+          ? (p.side === 'LONG' ? shockedPrice <= liqPrice : shockedPrice >= liqPrice)
+          : false;
+        const isDanger = !isLiqHit && Math.abs(pnl) > (p.size * p.entry * 0.15) && pnl < 0;
+
+        let statusBadge = '<span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold">耐え切る</span>';
+        if (isLiqHit) statusBadge = '<span class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold">建玉ロスカット</span>';
+        else if (isDanger) statusBadge = '<span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 font-bold">警戒圏</span>';
+
+        return `
+          <tr>
+            <td class="py-2 pr-3 font-bold text-slate-800 dark:text-slate-100"><div class="flex items-center gap-2">${getCoinIcon(p.pair, 20)}<span>${p.pair.replace('_', '/')} <span class="text-[10px] font-normal text-slate-400">(${p.side})</span></span></div></td>
+            <td class="py-2 px-2 text-right tabular-nums ${movePct < 0 ? 'text-rose-500' : 'text-emerald-500'} font-semibold">${movePct > 0 ? '+' : ''}${movePct.toFixed(1)}%</td>
+            <td class="py-2 px-2 text-right tabular-nums">${fmtPrice(shockedPrice)}円</td>
+            <td class="py-2 px-2 text-right tabular-nums font-bold ${pnl < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${pnl > 0 ? '+' : ''}${fmtYen(pnl)}</td>
+            <td class="py-2 pl-2 text-right">${statusBadge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.innerHTML = rowsHtml;
+
+      const netEquity = margin + totalPnl;
+      const reqMargin = totalNotional / 2;
+      const stressedMaint = reqMargin > 0 ? (netEquity / reqMargin) * 100 : 0;
+
+      const pnlEl = document.getElementById('stressTotalPnl');
+      pnlEl.textContent = (totalPnl > 0 ? '+' : '') + fmtYen(totalPnl);
+      pnlEl.className = `text-lg font-extrabold tabular-nums mt-0.5 ${totalPnl < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`;
+
+      const eqEl = document.getElementById('stressNetEquity');
+      eqEl.textContent = fmtYen(netEquity);
+      eqEl.className = `text-lg font-extrabold tabular-nums mt-0.5 ${netEquity <= 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white'}`;
+
+      const mEl = document.getElementById('stressMaintRatio');
+      mEl.textContent = stressedMaint.toFixed(1) + '%' + (stressedMaint < 75 ? ' (ロスカット圏)' : '');
+      mEl.className = `text-lg font-extrabold tabular-nums mt-0.5 ${stressedMaint < 75 ? 'text-rose-600 dark:text-rose-400' : (stressedMaint < 110 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400')}`;
+    }
+
+    function renderPositions() {
+      const margin = Math.max(1, parseFloat(document.getElementById('levMargin').value) || 300000);
+      const days = Math.max(1, parseInt(document.getElementById('levDays').value, 10) || 14);
+      document.getElementById('levDaysLabel').textContent = days + '日';
+
+      const container = document.getElementById('posListContainer');
+      if (positions.length === 0) {
+        container.innerHTML = '<div class="text-xs text-slate-400 text-center py-4 border border-dashed border-slate-200 dark:border-slate-700 rounded-xl">建玉がありません。上から追加してください。</div>';
+      } else {
+        container.innerHTML = positions.map(p => {
+          const notional = p.size * p.entry;
+          const liqPriceEx = p.side === 'LONG' ? p.entry * 0.75 : p.entry * 1.25;
+          const dailyFee = notional * 0.0004;
+          const sideBadge = p.side === 'LONG'
+            ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">買建</span>'
+            : '<span class="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 font-bold text-[10px]">売建</span>';
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 text-xs">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-1.5">
+                  ${getCoinIcon(p.pair, 20)}
+                  <span class="font-extrabold text-slate-900 dark:text-white">${p.pair.replace('_', '/')}</span>
+                  ${sideBadge}
+                  <span class="font-semibold text-slate-600 dark:text-slate-300 tabular-nums">${p.size} × ${fmtPrice(p.entry)}円</span>
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                  建玉額 ${fmtYen(notional)} ｜ 日額手数料 ${fmtYen(dailyFee)} ｜ ${levMode === 'exchange' ? `建玉ロスカット目安: ${fmtPrice(liqPriceEx)}円` : '口座全体維持率75%判定'}
+                </div>
+              </div>
+              <button type="button" data-del-pos="${p.id}" class="del-pos-btn px-2 py-1 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950 font-semibold">削除</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      container.querySelectorAll('.del-pos-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.getAttribute('data-del-pos'), 10);
+          positions = positions.filter(x => x.id !== id);
+          renderPositions();
+        });
+      });
+
+      const totalNotional = positions.reduce((s, p) => s + p.size * p.entry, 0);
+      const reqMarginTotal = totalNotional / 2;
+      const effLev = totalNotional / margin;
+      const maintRatio = reqMarginTotal > 0 ? (margin / reqMarginTotal) * 100 : 0;
+      const dailyFeeTotal = totalNotional * 0.0004;
+      const cumFeeTotal = dailyFeeTotal * days;
+      const liqFeeTotal = totalNotional * 0.005;
+
+      document.getElementById('levTotalNotional').textContent = fmtYen(totalNotional);
+      document.getElementById('levEffectiveRatio').textContent = `実効レバレッジ ${effLev.toFixed(2)}倍`;
+
+      const maintEl = document.getElementById('levMaintRatio');
+      const riskEl = document.getElementById('levRiskBadge');
+      if (reqMarginTotal === 0) {
+        maintEl.textContent = '-';
+        maintEl.className = 'text-xl font-extrabold text-slate-400 tabular-nums mt-1';
+        riskEl.textContent = '建玉なし';
+      } else {
+        maintEl.textContent = maintRatio.toFixed(1) + '%';
+        if (maintRatio < 100) {
+          maintEl.className = 'text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums mt-1';
+          riskEl.textContent = '証拠金不足（2倍上限超過）';
+        } else if (maintRatio < 150) {
+          maintEl.className = 'text-xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums mt-1';
+          riskEl.textContent = '注意圏（急変時ロスカット警戒）';
+        } else {
+          maintEl.className = 'text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums mt-1';
+          riskEl.textContent = '余力あり（安全圏）';
+        }
+      }
+
+      document.getElementById('levCumFee').textContent = fmtYen(cumFeeTotal);
+      document.getElementById('levDailyFee').textContent = `1日あたり ${fmtYen(dailyFeeTotal)}（年率約14.6%）`;
+      document.getElementById('levLiqFee').textContent = fmtYen(liqFeeTotal);
+      document.getElementById('levLiqRuleNote').textContent = levMode === 'exchange'
+        ? '取引所レバ: ロスカット発動時に建玉×0.5%'
+        : '暗号資産FX: 通常ロスカット無料 / 追証強制決済0.5%';
+
+      const spotCost = totalNotional * 0.0010;
+      const levEntryExit = totalNotional * 0.0006;
+      const shopCost = totalNotional * 0.0495;
+      const breakDaysSpot = Math.ceil((0.0010 - 0.0006) / 0.0004);
+      const breakDaysShop = Math.floor((0.0495 - 0.0006) / 0.0004);
+
+      document.getElementById('breakevenSummary').innerHTML =
+        `建玉合計 <strong>${fmtYen(totalNotional)}</strong> を <strong>${days}日間</strong> 保有すると、取引所レバの累積コストは <strong>${fmtYen(levEntryExit + cumFeeTotal)}</strong> です。` +
+        `GMOコイン取引所現物（往復Taker 0.10% = <strong>${fmtYen(spotCost)}</strong>）と比べると <strong>${breakDaysSpot + 1}日以上の保有で現物板取引の方が安く</strong>なります（販売所スプレッド4.95% = ${fmtYen(shopCost)} と比べると約${breakDaysShop}日まではレバの方が低コストです）。`;
+
+      const dayLabels = [1, 3, 7, 14, 30, 45, 60];
+      const levCurve = dayLabels.map(d => Math.round(levEntryExit + dailyFeeTotal * d));
+      const spotLine = dayLabels.map(() => Math.round(spotCost));
+      const shopLine = dayLabels.map(() => Math.round(shopCost));
+      const cc = getChartColors();
+
+      const ctx = document.getElementById('levChart').getContext('2d');
+      if (levChartInst) levChartInst.destroy();
+      levChartInst = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: dayLabels.map(d => d + '日'),
+          datasets: [
+            { label: '取引所レバ累積コスト (0.04%/日込)', data: levCurve, borderColor: '#e11d48', backgroundColor: 'rgba(225,29,72,0.12)', fill: true, tension: 0.2, borderWidth: 2.5 },
+            { label: '取引所現物 (往復Taker 0.10%)', data: spotLine, borderColor: '#059669', borderDash: [5, 4], borderWidth: 2, pointRadius: 0 },
+            { label: '販売所参考 (GMO実測4.95%)', data: shopLine, borderColor: '#94a3b8', borderDash: [3, 3], borderWidth: 1.5, pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 }, color: cc.legend } } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: cc.grid }, ticks: { color: cc.tick } },
+            x: { grid: { display: false }, ticks: { color: cc.tick } }
+          }
+        }
+      });
+
+      renderStressTest(margin, totalNotional);
+    }
+
+    // ==================== TAB 3: LIVE SPREAD & COST ENGINE ====================
+    function getSortedSpreadRows() {
+      const amount = Math.max(1000, parseFloat(document.getElementById('spreadAmount').value) || 100000);
+      const isMaker = spreadOrderType === 'maker';
+      const rows = [];
+      const sources = [
+        { key: 'gmo_spot', label: 'GMOコイン（取引所・現物）', badge: '板取引' },
+        { key: 'gmo_lev', label: 'GMOコイン（取引所・レバ）', badge: 'レバ2倍' },
+        { key: 'bitbank', label: 'bitbank（取引所・現物）', badge: '板取引' },
+        { key: 'bitflyer', label: 'bitFlyer（Lightning現物）', badge: '板取引' }
+      ];
+      sources.forEach(src => {
+        const d = MARKET_SNAPSHOT[src.key] && MARKET_SNAPSHOT[src.key][spreadPair];
+        if (!d) return;
+        const mid = (d.ask + d.bid) / 2;
+        const spreadPct = mid > 0 ? ((d.ask - d.bid) / mid) * 100 : 0;
+        const feePct = isMaker ? d.maker : d.taker;
+        const totalPct = isMaker ? (feePct * 2) : (spreadPct + feePct * 2);
+        const totalYen = amount * (totalPct / 100);
+        rows.push({ label: src.label, badge: src.badge, bid: d.bid, ask: d.ask, spreadPct, feePct, totalPct, totalYen });
+      });
+      rows.sort((a, b) => a.totalYen - b.totalYen);
+      return { rows, amount, isMaker };
+    }
+
+    function renderSpread() {
+      const { rows, amount, isMaker } = getSortedSpreadRows();
+
+      const tbody = document.getElementById('spreadTableBody');
+      tbody.innerHTML = rows.map((r, idx) => {
+        const isBest = idx === 0;
+        const feeColor = r.feePct < 0 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-slate-700 dark:text-slate-300';
+        const costColor = r.totalYen <= 0 ? 'text-emerald-600 dark:text-emerald-400 font-extrabold' : (isBest ? 'text-blue-700 dark:text-blue-400 font-extrabold' : 'text-slate-800 dark:text-slate-200 font-bold');
+        return `
+          <tr class="${isBest ? 'bg-blue-50/50 dark:bg-blue-950/30' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'}">
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2">
+                ${isBest ? '<span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-bold">最安</span>' : ''}
+                <span class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">${r.label}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${r.badge}</span>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-right tabular-nums text-xs sm:text-sm">${fmtPrice(r.bid)}</td>
+            <td class="py-3 px-4 text-right tabular-nums text-xs sm:text-sm">${fmtPrice(r.ask)}</td>
+            <td class="py-3 px-4 text-right tabular-nums text-xs sm:text-sm">${r.spreadPct.toFixed(4)}%</td>
+            <td class="py-3 px-4 text-right tabular-nums text-xs sm:text-sm ${feeColor}">${r.feePct > 0 ? '+' : ''}${r.feePct.toFixed(2)}%</td>
+            <td class="py-3 px-4 text-right tabular-nums text-xs sm:text-sm ${costColor}">${r.totalYen < 0 ? '受取 ' + fmtYen(Math.abs(r.totalYen)) : fmtYen(r.totalYen)} <span class="text-[10px] font-normal text-slate-400">(${r.totalPct.toFixed(3)}%)</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      const best = rows[0];
+      const shopCost = amount * 0.055;
+      if (best) {
+        document.getElementById('shockBestCost').textContent = best.totalYen < 0 ? `受取 ${fmtYen(Math.abs(best.totalYen))}` : fmtYen(best.totalYen);
+        document.getElementById('shockBestEx').textContent = `${best.label}（${isMaker ? '指値Maker' : '成行Taker'}・${fmtYen(amount)}取引時）`;
+        document.getElementById('shockShopCost').textContent = fmtYen(shopCost);
+        document.getElementById('shockDiffText').textContent = `板取引を使うだけで1往復あたり約 ${fmtYen(shopCost - best.totalYen)} のコスト差になります。`;
+      }
+      document.getElementById('spreadMetaInfo').textContent = `計測時刻: ${MARKET_SNAPSHOT.fetched_at_jst} ｜ 計算式: ${isMaker ? 'Maker往復手数料（板待ち前提）' : '(Ask-Bid)÷仲値 + Taker往復手数料'}`;
+    }
+
+    function exportSpreadShareCard() {
+      const { rows, amount, isMaker } = getSortedSpreadRows();
+      const best = rows[0];
+      if (!best) return;
+      const shopCost = amount * 0.055;
+      const diff = shopCost - best.totalYen;
+
+      const c = document.getElementById('shareCardCanvas');
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 1200, 630);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(1, '#064e3b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText(`CryptoCalc JP ｜ 国内スプレッド比較 (${MARKET_SNAPSHOT.fetched_at_jst})`, 60, 75);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.fillText(`${spreadPair.replace('_', '/')} を ${fmtYen(amount)} 分売買したときのコスト差`, 60, 145);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillRect(60, 190, 1080, 200);
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(60, 190, 1080, 200);
+
+      ctx.fillStyle = '#a7f3d0';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('販売所(5.5%想定) vs 板取引(最安) 1往復あたりのコスト差', 100, 248);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 74px sans-serif';
+      ctx.fillText(`約 ${fmtYen(diff)} の差`, 100, 345);
+
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText(`最安板取引: ${best.label} (${best.totalYen < 0 ? '受取 ' + fmtYen(Math.abs(best.totalYen)) : fmtYen(best.totalYen)})`, 60, 465);
+
+      ctx.fillStyle = '#fda4af';
+      ctx.fillText(`販売所参考 (5.5%想定): ${fmtYen(shopCost)}`, 60, 515);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '20px sans-serif';
+      ctx.fillText(`※公開API実測値＋${isMaker ? 'Maker' : 'Taker'}手数料合算。価格は変動します（PR・広告リンクを含む比較ツール）。`, 60, 585);
+
+      const url = c.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cryptocalc_spread_${spreadPair}.png`;
+      a.click();
+      showToast('スプレッド比較画像をダウンロードしました');
+    }
+
+    async function tryFetchLivePublicApi() {
+      showToast('公開APIから最新価格の取得を試行中...');
+      try {
+        const [gmoRes, bbBtc] = await Promise.all([
+          fetch('https://api.coin.z.com/public/v1/ticker'),
+          fetch('https://public.bitbank.cc/btc_jpy/ticker')
+        ]);
+        if (!gmoRes.ok) throw new Error('API unavailable');
+        const gmoJson = await gmoRes.json();
+        const nowStr = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', hour12: false }) + ' JST';
+        (gmoJson.data || []).forEach(row => {
+          const mapSpot = { BTC: 'BTC_JPY', ETH: 'ETH_JPY', XRP: 'XRP_JPY', SOL: 'SOL_JPY', DOGE: 'DOGE_JPY' };
+          if (mapSpot[row.symbol] && MARKET_SNAPSHOT.gmo_spot[mapSpot[row.symbol]]) {
+            MARKET_SNAPSHOT.gmo_spot[mapSpot[row.symbol]].ask = parseFloat(row.ask);
+            MARKET_SNAPSHOT.gmo_spot[mapSpot[row.symbol]].bid = parseFloat(row.bid);
+            MARKET_SNAPSHOT.gmo_spot[mapSpot[row.symbol]].last = parseFloat(row.last);
+          }
+          if (MARKET_SNAPSHOT.gmo_lev[row.symbol]) {
+            MARKET_SNAPSHOT.gmo_lev[row.symbol].ask = parseFloat(row.ask);
+            MARKET_SNAPSHOT.gmo_lev[row.symbol].bid = parseFloat(row.bid);
+            MARKET_SNAPSHOT.gmo_lev[row.symbol].last = parseFloat(row.last);
+          }
+        });
+        if (bbBtc.ok) {
+          const bbJson = await bbBtc.json();
+          if (bbJson.data) {
+            MARKET_SNAPSHOT.bitbank.BTC_JPY.ask = parseFloat(bbJson.data.sell);
+            MARKET_SNAPSHOT.bitbank.BTC_JPY.bid = parseFloat(bbJson.data.buy);
+            MARKET_SNAPSHOT.bitbank.BTC_JPY.last = parseFloat(bbJson.data.last);
+          }
+        }
+        MARKET_SNAPSHOT.fetched_at_jst = nowStr;
+        document.getElementById('snapshotBadge').textContent = '実測データ: ' + nowStr;
+        renderSpread();
+        showToast('最新価格に更新しました');
+      } catch (e) {
+        showToast('ブラウザからの直接取得が制限されたため、内蔵スナップショット（2026-12-13実測）を表示中です');
+      }
+    }
+
+    // ==================== TAB 4: MACRO COUNTDOWN & RSI HEATMAP ====================
+    function renderMacroCountdown() {
+      const now = new Date();
+      const upcoming = MACRO_EVENTS_UTC
+        .map(ev => ({ ...ev, date: new Date(ev.utc) }))
+        .filter(ev => ev.date.getTime() > now.getTime())
+        .sort((a, b) => a.date - b.date);
+
+      const next = upcoming[0];
+      if (!next) {
+        document.getElementById('nextMacroHeadline').textContent = '登録済みの次回予定なし';
+        return;
+      }
+
+      const diffMs = next.date.getTime() - now.getTime();
+      const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const diffHours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const jstStr = next.date.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit' });
+
+      document.getElementById('nextMacroHeadline').textContent = `${next.name} まで あと ${diffDays}日 ${diffHours}時間`;
+      document.getElementById('nextMacroSub').textContent = `発表予定: ${jstStr} JST（発表前後は板スプレッド拡大に注意）`;
+
+      document.getElementById('upcomingMacroList').innerHTML = upcoming.slice(1, 4).map(ev => {
+        const s = ev.date.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        return `<span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">${ev.name.split(' ')[0]}: ${s}</span>`;
+      }).join('');
+    }
+
+    function getRsiStyle(val) {
+      if (val <= 25) return { bg: 'bg-emerald-600 text-white border-emerald-700', tag: '極低水準 (≦25)', sub: 'text-emerald-100' };
+      if (val <= 35) return { bg: 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 border-emerald-200 dark:border-emerald-800', tag: '低水準 (≦35)', sub: 'text-emerald-700 dark:text-emerald-300' };
+      if (val >= 75) return { bg: 'bg-rose-600 text-white border-rose-700', tag: '極高水準 (≧75)', sub: 'text-rose-100' };
+      if (val >= 65) return { bg: 'bg-rose-50 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100 border-rose-200 dark:border-rose-800', tag: 'やや高水準 (≧65)', sub: 'text-rose-700 dark:text-rose-300' };
+      return { bg: 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white border-slate-200 dark:border-slate-800', tag: '中立圏', sub: 'text-slate-500 dark:text-slate-400' };
+    }
+
+    function renderRsiBoard() {
+      renderMacroCountdown();
+      const sortBy = document.getElementById('rsiSort').value;
+      const btcObj = MARKET_SNAPSHOT.rsi_pairs.find(p => p.pair === 'BTC_JPY') || { chg1h: 0, last: 0, chg24h: 0 };
+      document.getElementById('btcRefBadge').textContent = `BTC 1h: ${btcObj.chg1h >= 0 ? '+' : ''}${btcObj.chg1h.toFixed(2)}%`;
+
+      const list = MARKET_SNAPSHOT.rsi_pairs.map(p => ({
+        ...p,
+        rsi: rsiTimeframe === '1h' ? p.rsi1h : (rsiTimeframe === '4h' ? p.rsi4h : (p.rsi1d ?? p.rsi4h)),
+        lagDiff: Number((p.chg1h - btcObj.chg1h).toFixed(2))
+      }));
+
+      if (sortBy === 'rsi_asc') list.sort((a, b) => a.rsi - b.rsi);
+      else if (sortBy === 'rsi_desc') list.sort((a, b) => b.rsi - a.rsi);
+      else if (sortBy === 'dev_asc') list.sort((a, b) => a.dev200 - b.dev200);
+      else if (sortBy === 'lag_asc') list.sort((a, b) => a.lagDiff - b.lagDiff);
+
+      const grid = document.getElementById('rsiHeatmapGrid');
+      grid.innerHTML = list.map(p => {
+        const st = getRsiStyle(p.rsi);
+        return `
+          <div class="rounded-2xl border p-4 shadow-sm transition ${st.bg}">
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-2.5">
+                ${getCoinIcon(p.pair, 32)}
+                <div>
+                  <div class="text-sm font-extrabold leading-tight">${p.pair.replace('_', '/')}</div>
+                  <div class="text-[11px] ${st.sub}">${p.name}</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10">${st.tag}</span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between">
+              <div>
+                <div class="text-[11px] ${st.sub}">RSI(14) ${rsiTimeframe === '1d' ? '日足' : rsiTimeframe}</div>
+                <div class="text-3xl font-extrabold tabular-nums">${p.rsi.toFixed(1)}</div>
+              </div>
+              <div class="text-right tabular-nums">
+                <div class="text-sm font-bold">${fmtPrice(p.last)}円</div>
+                <div class="text-[11px] ${st.sub}">24h: ${p.chg24h >= 0 ? '+' : ''}${p.chg24h.toFixed(2)}%</div>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-current/10 flex justify-between text-[11px] tabular-nums">
+              <span>200SMA乖離: <strong>${p.dev200 >= 0 ? '+' : ''}${p.dev200.toFixed(2)}%</strong></span>
+              <span>1h変動: <strong>${p.chg1h >= 0 ? '+' : ''}${p.chg1h.toFixed(2)}%</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const alts = list.filter(p => p.pair !== 'BTC_JPY').sort((a, b) => a.lagDiff - b.lagDiff);
+      document.getElementById('laggardTableBody').innerHTML = alts.map(p => {
+        const diffCls = p.lagDiff < -0.3 ? 'text-blue-600 dark:text-blue-400 font-bold' : (p.lagDiff > 0.3 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-slate-600 dark:text-slate-300');
+        return `
+          <tr>
+            <td class="py-2 pr-3 font-bold text-slate-800 dark:text-slate-100"><div class="flex items-center gap-2">${getCoinIcon(p.pair, 20)}<span>${p.pair.replace('_', '/')}</span></div></td>
+            <td class="py-2 px-2 text-right tabular-nums">${p.chg1h >= 0 ? '+' : ''}${p.chg1h.toFixed(2)}%</td>
+            <td class="py-2 px-2 text-right tabular-nums ${diffCls}">${p.lagDiff >= 0 ? '+' : ''}${p.lagDiff.toFixed(2)}%</td>
+            <td class="py-2 pl-2 text-right tabular-nums">${p.dev200 >= 0 ? '+' : ''}${p.dev200.toFixed(2)}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      const lowRsi = [...MARKET_SNAPSHOT.rsi_pairs].sort((a, b) => a.rsi1h - b.rsi1h)[0];
+      const highRsi = [...MARKET_SNAPSHOT.rsi_pairs].sort((a, b) => b.rsi1h - a.rsi1h)[0];
+      const gmoBtc = MARKET_SNAPSHOT.gmo_spot.BTC_JPY;
+      const gmoSp = (((gmoBtc.ask - gmoBtc.bid) / ((gmoBtc.ask + gmoBtc.bid) / 2)) * 100).toFixed(3);
+
+      const postText =
+`【国内暗号資産データ速報】${MARKET_SNAPSHOT.fetched_at_jst}
+BTC/JPY: ${fmtPrice(btcObj.last)}円 (24h ${btcObj.chg24h >= 0 ? '+' : ''}${btcObj.chg24h.toFixed(2)}%)
+GMOコイン現物板スプレッド: ${gmoSp}%
+
+■ 1時間足 RSI(14) レンジ
+・最低水準: ${lowRsi.pair.replace('_', '/')} (RSI ${lowRsi.rsi1h.toFixed(1)} / 200SMA比 ${lowRsi.dev200 >= 0 ? '+' : ''}${lowRsi.dev200.toFixed(2)}%)
+・最高水準: ${highRsi.pair.replace('_', '/')} (RSI ${highRsi.rsi1h.toFixed(1)} / 200SMA比 ${highRsi.dev200 >= 0 ? '+' : ''}${highRsi.dev200.toFixed(2)}%)
+
+※公開APIの客観データ集計（投資助言ではありません）
+詳細ボード・2028年税金計算はこちら▼
+#仮想通貨 #ビットコイン #暗号資産`;
+      document.getElementById('xBotPreview').textContent = postText;
+    }
+
+    // ==================== NAVIGATION, URL STATE & BINDINGS ====================
+    function switchTab(tabName) {
+      if (!['tax', 'lev', 'spread', 'rsi'].includes(tabName)) tabName = 'rsi';
+      activeTab = tabName;
+      ['tax', 'lev', 'spread', 'rsi'].forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        const isSel = t === tabName;
+        if (btn) btn.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        if (panel) panel.classList.toggle('hidden', !isSel);
+      });
+      document.querySelectorAll('.mob-tab-btn').forEach(b => {
+        const isSel = b.getAttribute('data-mobile-tab') === tabName;
+        b.className = isSel
+          ? 'mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-bold text-blue-600 dark:text-blue-400'
+          : 'mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-semibold text-slate-500 dark:text-slate-400';
+      });
+      if (tabName === 'tax') renderTax();
+      if (tabName === 'lev') renderPositions();
+      if (tabName === 'spread') renderSpread();
+      if (tabName === 'rsi') renderRsiBoard();
+    }
+
+    function buildShareUrl() {
+      const params = new URLSearchParams();
+      params.set('tab', activeTab);
+      params.set('sal', document.getElementById('taxSalaryNum').value || '500');
+      params.set('prof', document.getElementById('taxProfitNum').value || '300');
+      params.set('ext', document.getElementById('taxExtraDed').value || '0');
+      params.set('split', document.getElementById('taxSplitRatio').value || '0');
+      const base = window.location.origin && window.location.origin !== 'null'
+        ? window.location.origin + window.location.pathname
+        : 'https://cryptocalc-jp.pages.dev/';
+      return `${base}?${params.toString()}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Restore theme
+      try {
+        if (localStorage.getItem('ccjp_theme') === 'dark') {
+          isDark = true;
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeLabel').textContent = 'ライト';
+          document.getElementById('themeIcon').setAttribute('data-lucide', 'sun');
+          if (window.lucide) lucide.createIcons();
+        }
+      } catch (e) {}
+
+      // Restore saved inputs (localStorage -> overridden by URL params if present)
+      try {
+        const saved = JSON.parse(localStorage.getItem('ccjp_tax') || 'null');
+        if (saved) {
+          document.getElementById('taxSalary').value = saved.sal;
+          document.getElementById('taxSalaryNum').value = saved.sal;
+          document.getElementById('taxProfit').value = saved.prof;
+          document.getElementById('taxProfitNum').value = saved.prof;
+          document.getElementById('taxExtraDed').value = saved.ext;
+          if (saved.split !== undefined) document.getElementById('taxSplitRatio').value = saved.split;
+        }
+      } catch (e) {}
+
+      let initTab = 'rsi';
+      try {
+        const qs = new URLSearchParams(window.location.search);
+        if (qs.get('sal')) { document.getElementById('taxSalary').value = qs.get('sal'); document.getElementById('taxSalaryNum').value = qs.get('sal'); }
+        if (qs.get('prof')) { document.getElementById('taxProfit').value = qs.get('prof'); document.getElementById('taxProfitNum').value = qs.get('prof'); }
+        if (qs.get('ext')) document.getElementById('taxExtraDed').value = qs.get('ext');
+        if (qs.get('split')) document.getElementById('taxSplitRatio').value = qs.get('split');
+        if (qs.get('tab')) initTab = qs.get('tab');
+      } catch (e) {}
+
+      // Theme toggle
+      document.getElementById('btnToggleTheme').addEventListener('click', () => applyTheme(!isDark));
+
+      // Tab buttons (desktop & mobile)
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+      document.querySelectorAll('.mob-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-mobile-tab')));
+      });
+
+      // Tax listeners
+      const syncPair = (rangeId, numId) => {
+        const r = document.getElementById(rangeId);
+        const n = document.getElementById(numId);
+        r.addEventListener('input', () => { n.value = r.value; renderTax(); });
+        n.addEventListener('input', () => { r.value = Math.min(r.max, Math.max(r.min, n.value || 0)); renderTax(); });
+      };
+      syncPair('taxSalary', 'taxSalaryNum');
+      syncPair('taxProfit', 'taxProfitNum');
+      document.getElementById('taxExtraDed').addEventListener('input', renderTax);
+      document.getElementById('taxSplitRatio').addEventListener('input', renderTax);
+      document.getElementById('btnAutoOptimizeSplit').addEventListener('click', autoOptimizeSplit);
+
+      document.querySelectorAll('.profit-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-profit-preset');
+          document.getElementById('taxProfit').value = val;
+          document.getElementById('taxProfitNum').value = val;
+          renderTax();
+        });
+      });
+
+      document.getElementById('btnDownloadTaxCard').addEventListener('click', exportTaxShareCard);
+      document.getElementById('btnCopyTaxText').addEventListener('click', () => {
+        const sal = parseFloat(document.getElementById('taxSalaryNum').value) || 0;
+        const prof = parseFloat(document.getElementById('taxProfitNum').value) || 0;
+        const ext = parseFloat(document.getElementById('taxExtraDed').value) || 0;
+        const r = computeCryptoTaxScenario(sal, prof, ext);
+        const msg = `【仮想通貨 税金試算】年収${sal}万円×利益${prof}万円の場合\n・現行(総合課税): ${fmtYen(r.sogoCryptoTax)}\n・2028年予定(国内分離20.315%): ${fmtYen(r.bunriCryptoTax)}\n→ 差額: ${r.diff >= 0 ? fmtYen(r.diff) + 'の節税見込み' : fmtYen(Math.abs(r.diff)) + '現行有利'}\n試算URL: ${buildShareUrl()}\n※概算目安 #仮想通貨税金 #分離課税`;
+        copyTextSafe(msg);
+      });
+      document.getElementById('btnCopyShareUrl').addEventListener('click', () => {
+        copyTextSafe(buildShareUrl());
+      });
+
+      // Leverage listeners
+      document.getElementById('modeExchangeLev').addEventListener('click', () => {
+        levMode = 'exchange';
+        document.getElementById('modeExchangeLev').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 dark:bg-blue-600 text-white transition';
+        document.getElementById('modeCryptoFx').className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition';
+        renderPositions();
+      });
+      document.getElementById('modeCryptoFx').addEventListener('click', () => {
+        levMode = 'fx';
+        document.getElementById('modeCryptoFx').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 dark:bg-blue-600 text-white transition';
+        document.getElementById('modeExchangeLev').className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition';
+        renderPositions();
+      });
+      document.getElementById('levMargin').addEventListener('input', renderPositions);
+      document.getElementById('levDays').addEventListener('input', renderPositions);
+      document.getElementById('altBetaSelect').addEventListener('change', renderPositions);
+
+      document.querySelectorAll('.shock-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stressShockPct = parseFloat(btn.getAttribute('data-shock'));
+          document.querySelectorAll('.shock-btn').forEach(b => {
+            const act = parseFloat(b.getAttribute('data-shock')) === stressShockPct;
+            b.className = act
+              ? 'shock-btn px-2.5 py-1 rounded-md text-xs font-bold bg-rose-600 text-white'
+              : 'shock-btn px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300';
+          });
+          renderPositions();
+        });
+      });
+
+      document.getElementById('btnAddPos').addEventListener('click', () => {
+        const pair = document.getElementById('newPosPair').value;
+        const side = document.getElementById('newPosSide').value;
+        const size = parseFloat(document.getElementById('newPosSize').value);
+        if (!isFinite(size) || size <= 0) {
+          showToast('正しい数量を入力してください');
+          return;
+        }
+        positions.push({ id: nextPosId++, pair, side, size, entry: PAIR_DEFAULT_PRICES[pair] || 1000 });
+        renderPositions();
+        showToast(`${pair.replace('_', '/')} を追加しました`);
+      });
+
+      document.getElementById('btnResetPos').addEventListener('click', () => {
+        positions = [
+          { id: nextPosId++, pair: 'BTC_JPY', side: 'LONG', size: 0.025, entry: 7727995 },
+          { id: nextPosId++, pair: 'SOL_JPY', side: 'LONG', size: 20, entry: 9312 }
+        ];
+        renderPositions();
+        showToast('初期サンプル建玉に戻しました');
+      });
+
+      // Spread listeners (inject crisp coin icons into pair buttons)
+      document.querySelectorAll('.pair-btn').forEach(btn => {
+        const pairCode = btn.getAttribute('data-pair');
+        btn.classList.add('inline-flex', 'items-center', 'gap-1.5');
+        btn.innerHTML = `${getCoinIcon(pairCode, 16)}<span>${pairCode.replace('_', '/')}</span>`;
+        btn.addEventListener('click', () => {
+          spreadPair = btn.getAttribute('data-pair');
+          document.querySelectorAll('.pair-btn').forEach(b => {
+            const act = b.getAttribute('data-pair') === spreadPair;
+            b.className = act
+              ? 'pair-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white'
+              : 'pair-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200';
+          });
+          renderSpread();
+        });
+      });
+      document.getElementById('spreadAmount').addEventListener('input', renderSpread);
+      document.getElementById('orderTaker').addEventListener('click', () => {
+        spreadOrderType = 'taker';
+        document.getElementById('orderTaker').className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
+        document.getElementById('orderMaker').className = 'px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300';
+        renderSpread();
+      });
+      document.getElementById('orderMaker').addEventListener('click', () => {
+        spreadOrderType = 'maker';
+        document.getElementById('orderMaker').className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
+        document.getElementById('orderTaker').className = 'px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300';
+        renderSpread();
+      });
+      document.getElementById('btnDownloadSpreadCard').addEventListener('click', exportSpreadShareCard);
+      document.getElementById('btnRefreshLive').addEventListener('click', tryFetchLivePublicApi);
+      document.getElementById('jsonSnapshotInput').addEventListener('change', (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (parsed.fetched_at_jst) MARKET_SNAPSHOT = { ...MARKET_SNAPSHOT, ...parsed };
+            document.getElementById('snapshotBadge').textContent = '実測データ: ' + MARKET_SNAPSHOT.fetched_at_jst;
+            renderSpread();
+            renderRsiBoard();
+            showToast('JSONスナップショットを読み込みました');
+          } catch (e) {
+            showToast('JSONの形式が正しくありません');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // RSI listeners (1h / 4h / 1d)
+      const setTf = (tf) => {
+        rsiTimeframe = tf;
+        [['tf1h', '1h'], ['tf4h', '4h'], ['tf1d', '1d']].forEach(([id, key]) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.className = key === tf
+              ? 'px-3 py-1.5 rounded-md text-xs font-bold bg-slate-900 dark:bg-blue-600 text-white'
+              : 'px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300';
+          }
+        });
+        renderRsiBoard();
+      };
+      document.getElementById('tf1h').addEventListener('click', () => setTf('1h'));
+      document.getElementById('tf4h').addEventListener('click', () => setTf('4h'));
+      document.getElementById('tf1d').addEventListener('click', () => setTf('1d'));
+      document.getElementById('rsiSort').addEventListener('change', renderRsiBoard);
+      document.getElementById('btnCopyXBot').addEventListener('click', () => {
+        copyTextSafe(document.getElementById('xBotPreview').textContent);
+      });
+
+      // Legal Modal
+      const modal = document.getElementById('legalModal');
+      const openModal = () => { modal.classList.remove('hidden'); modal.classList.add('flex'); };
+      const closeModal = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+      document.getElementById('openLegalModalTop').addEventListener('click', openModal);
+      document.getElementById('openLegalModalFooter').addEventListener('click', openModal);
+      document.getElementById('closeLegalModal').addEventListener('click', closeModal);
+      document.getElementById('closeLegalModalBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+
+      // Auto-load GitHub Actions snapshot on Cloudflare Pages (graceful fallback if local)
+      fetch('./data/market_snapshot.json', { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (data && data.fetched_at_jst) {
+            MARKET_SNAPSHOT = { ...MARKET_SNAPSHOT, ...data };
+            if (Array.isArray(data.rsi_pairs)) {
+              data.rsi_pairs.forEach(p => { PAIR_DEFAULT_PRICES[p.pair] = p.last; });
+            }
+            const badge = document.getElementById('snapshotBadge');
+            if (badge) badge.textContent = '自動更新: ' + MARKET_SNAPSHOT.fetched_at_jst;
+            if (activeTab === 'spread') renderSpread();
+            if (activeTab === 'rsi') renderRsiBoard();
+          }
+        })
+        .catch(() => {});
+
+      // Initial render
+      switchTab(initTab);
+    });
+  </script>
+</body>
+</html>
