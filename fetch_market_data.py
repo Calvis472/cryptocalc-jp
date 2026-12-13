@@ -80,6 +80,8 @@ def calc_rsi(closes, period: int = 14):
     for i in range(period, len(gains)):
         avg_g = (avg_g * (period - 1) + gains[i]) / period
         avg_l = (avg_l * (period - 1) + losses[i]) / period
+    if avg_g == 0 and avg_l == 0:
+        return 50.0
     if avg_l == 0:
         return 100.0
     rs = avg_g / avg_l
@@ -222,6 +224,8 @@ def main():
         for d in bb_rows:
             bb_pair = d.get("pair", "").lower()
             if not bb_pair.endswith("_jpy"):
+                continue
+            if float(d.get("vol") or 0) <= 0:
                 continue
             bb_all_pairs.append(bb_pair)
             up = bb_pair.upper()
