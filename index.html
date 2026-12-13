@@ -353,6 +353,8 @@
             </div>
             <p class="leading-relaxed">2026年成立の改正所得税法・改正金商法では、分離課税（20.315%）の対象は金融庁登録済みの国内業者を通じた「特定暗号資産」に限定される見込みです。正式な施行日・対象銘柄・経過措置は今後の政令・省令で確定します。※本試算は一般的な税率に基づく概算目安であり、確定申告や個別判断は税務署・税理士にご確認ください。</p>
           </div>
+
+          <div id="taxAffiliateSlot" class="hidden bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2"></div>
         </div>
       </div>
     </section>
@@ -529,29 +531,93 @@
           </table>
         </div>
       </div>
+
+      <!-- Average Cost (Nanpin) & Breakeven Quick Calculator -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4 text-blue-600"></i>
+              <span>平均取得単価（ナンピン）＆損益分岐点 クイック計算</span>
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">保有ポジションに買い増しした際の新・平均単価と、プラ転までに必要な上昇率を即試算します。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 mr-1">現在値セット:</span>
+            <button type="button" data-avg-preset="BTC_JPY" class="avg-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-slate-700 dark:text-slate-200 transition">BTC</button>
+            <button type="button" data-avg-preset="ETH_JPY" class="avg-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-slate-700 dark:text-slate-200 transition">ETH</button>
+            <button type="button" data-avg-preset="XRP_JPY" class="avg-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-slate-700 dark:text-slate-200 transition">XRP</button>
+            <button type="button" data-avg-preset="SOL_JPY" class="avg-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-slate-700 dark:text-slate-200 transition">SOL</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="avgCurPrice" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">現在の平均取得単価 (円)</label>
+            <input id="avgCurPrice" type="number" min="0" step="any" value="8500000"
+              class="w-full px-3 py-2 text-sm font-bold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 rounded-xl tabular-nums text-right">
+          </div>
+          <div>
+            <label for="avgCurQty" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">現在の保有数量 (枚)</label>
+            <input id="avgCurQty" type="number" min="0" step="any" value="0.1"
+              class="w-full px-3 py-2 text-sm font-bold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 rounded-xl tabular-nums text-right">
+          </div>
+          <div>
+            <label for="avgAddPrice" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">買い増し予定単価 (円)</label>
+            <input id="avgAddPrice" type="number" min="0" step="any" value="7700000"
+              class="w-full px-3 py-2 text-sm font-bold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 rounded-xl tabular-nums text-right">
+          </div>
+          <div>
+            <label for="avgAddYen" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">買い増し金額 (円)</label>
+            <input id="avgAddYen" type="number" min="0" step="10000" value="300000"
+              class="w-full px-3 py-2 text-sm font-bold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 rounded-xl tabular-nums text-right">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/70 p-3.5">
+            <div class="text-[11px] font-bold text-blue-800 dark:text-blue-300">買い増し後の平均取得単価</div>
+            <div id="avgNewPriceOut" class="text-xl font-extrabold text-blue-700 dark:text-blue-300 tabular-nums mt-1">-</div>
+            <div id="avgPriceDiffOut" class="text-[11px] text-blue-800/80 dark:text-blue-300/80 mt-0.5 tabular-nums">-</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 p-3.5">
+            <div class="text-[11px] font-bold text-emerald-800 dark:text-emerald-300">プラ転までの必要上昇率</div>
+            <div id="avgBreakevenOut" class="text-xl font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums mt-1">-</div>
+            <div id="avgBreakevenSub" class="text-[11px] text-emerald-800/80 dark:text-emerald-300/80 mt-0.5 tabular-nums">-</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5">
+            <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">合計投資額 / 合計保有数量</div>
+            <div id="avgTotalCostOut" class="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-1">-</div>
+            <div id="avgTotalQtyOut" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">-</div>
+          </div>
+        </div>
+
+        <div id="avgReverseHint" class="text-xs px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200"></div>
+      </div>
+
+      <div id="levAffiliateSlot" class="hidden bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs"></div>
     </section>
 
     <!-- ==================== TAB 3: LIVE SPREAD & COST ==================== -->
     <section id="panel-spread" role="tabpanel" aria-labelledby="tab-spread" class="hidden fade-in space-y-6">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">国内取引所 スプレッド＆実質往復コスト比較</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Public API実測スプレッドにMaker/Taker手数料を合算し、本当に安い取引所を自動ソートします。</p>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">国内主要7社 スプレッド＆実質往復コスト比較</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">GMOコイン・bitbank・bitFlyer・Coincheck・BitTrade・Zaif・BTCBOXのPublic API実測板価格＋手数料を合算し自動ソートします。</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <span id="liveSpreadBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+            <span>1分キャッシュ・リアルタイム板</span>
+          </span>
+          <button id="btnFetchWorkerLive" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>最新板を取得</span>
+          </button>
           <button id="btnDownloadSpreadCard" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>比較画像を作成</span>
           </button>
-          <button id="btnRefreshLive" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            <span>API再取得を試行</span>
-          </button>
-          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer transition">
-            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-            <span>JSON読込</span>
-            <input id="jsonSnapshotInput" type="file" accept=".json" class="hidden">
-          </label>
         </div>
       </div>
 
@@ -628,7 +694,34 @@
           </table>
         </div>
         <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
-          ※GMOコイン現物（BTC/ETH/XRP: Maker -0.01% / Taker 0.05%、SOL/DOGE等: -0.03% / 0.09%）、bitbank現物（BTC: Maker 0% / Taker 0.10% ※2026年2月改定後、他銘柄: -0.02% / 0.12%）、bitFlyer Lightning現物（0.15%基準、取引量に応じ0.01〜0.15%）。販売所参考値は2026年10月実測（4.95〜6.23%）に基づく目安です。価格は刻々と変動します。
+          ※GMOコイン現物（BTC/ETH/XRP: Maker -0.01% / Taker 0.05%、SOL/DOGE: -0.03% / 0.09%）、bitbank現物（BTC: Maker 0% / Taker 0.10%、他: -0.02% / 0.12%）、bitFlyer Lightning（0.15%基準）、Coincheck現物（主要銘柄 Maker/Taker 0% ※段階制手数料導入延期中）、BitTrade現物（Maker 0% / Taker 0.10%）、Zaif現物（Maker 0% / Taker 0.10%）、BTCBOX現物（BTC 0.05% / ETH 0.10%）。販売所参考値は2026年10月実測（4.95〜6.23%）に基づく目安です。
+        </div>
+      </div>
+
+      <!-- Domestic Best-Buy Orderbook Comparison (GMO vs bitbank vs bitFlyer) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="scale" class="w-4 h-4 text-emerald-600"></i>
+              <span>「今どっちの板が安い？」主要5銘柄 最安買い場モニター</span>
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">上の取引額・注文区分（成行/指値）で今すぐ買う場合、板価格＋片道手数料込みで最も安い国内取引所と他社との差額を自動比較します。</p>
+          </div>
+          <span id="bestBuyModeBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">成行(Taker) 実質買値比較</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/70 text-[11px] font-bold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <th class="py-2.5 px-4">銘柄</th>
+                <th class="py-2.5 px-3">最安の買い場（実質買値）</th>
+                <th class="py-2.5 px-3">国内7社 実質買値ランキング（安い順）</th>
+                <th class="py-2.5 px-4 text-right">最高値との差額</th>
+              </tr>
+            </thead>
+            <tbody id="bestBuyTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -683,6 +776,7 @@
           <button id="fltMajor" type="button" data-rsi-filter="major" class="rsi-flt-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition">主要10銘柄</button>
           <button id="fltAll" type="button" data-rsi-filter="all" class="rsi-flt-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition">全<span id="fltAllCount">47</span>銘柄</button>
           <button id="fltExtreme" type="button" data-rsi-filter="extreme" class="rsi-flt-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition">過熱・低水準のみ</button>
+          <button id="fltFav" type="button" data-rsi-filter="fav" class="rsi-flt-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition">★ お気に入り (<span id="fltFavCount">0</span>)</button>
         </div>
         <div class="relative flex-1 min-w-[180px] max-w-xs">
           <input id="rsiSearchInput" type="text" placeholder="銘柄検索 (例: AVAX, LINK, PEPE...)"
@@ -792,756 +886,25 @@
 
   <script>
     // ==================== GROUNDED REAL DATA SNAPSHOT (2026-12-13 02:23 JST) ====================
-    let MARKET_SNAPSHOT = {
-      "fetched_at_jst": "2026-12-13 10:11 JST",
-      "gmo_spot": {
-        "BTC_JPY": {
-          "ask": 7710630.0,
-          "bid": 7709730.0,
-          "last": 7708631.0,
-          "maker": -0.01,
-          "taker": 0.05
-        },
-        "ETH_JPY": {
-          "ask": 236350.0,
-          "bid": 236298.0,
-          "last": 236385.0,
-          "maker": -0.01,
-          "taker": 0.05
-        },
-        "XRP_JPY": {
-          "ask": 126.167,
-          "bid": 126.142,
-          "last": 126.18,
-          "maker": -0.01,
-          "taker": 0.05
-        },
-        "DOGE_JPY": {
-          "ask": 7.727,
-          "bid": 7.723,
-          "last": 7.727,
-          "maker": -0.03,
-          "taker": 0.09
-        },
-        "SOL_JPY": {
-          "ask": 9262.0,
-          "bid": 9259.0,
-          "last": 9265.0,
-          "maker": -0.03,
-          "taker": 0.09
-        }
-      },
-      "gmo_lev": {
-        "BTC_JPY": {
-          "ask": 7711498.0,
-          "bid": 7708927.0,
-          "last": 7707319.0,
-          "maker": 0.0,
-          "taker": 0.03
-        },
-        "ETH_JPY": {
-          "ask": 236168.0,
-          "bid": 236025.0,
-          "last": 236073.0,
-          "maker": 0.0,
-          "taker": 0.03
-        },
-        "XRP_JPY": {
-          "ask": 126.062,
-          "bid": 126.023,
-          "last": 126.062,
-          "maker": 0.0,
-          "taker": 0.03
-        },
-        "DOGE_JPY": {
-          "ask": 7.721,
-          "bid": 7.716,
-          "last": 7.724,
-          "maker": 0.0,
-          "taker": 0.03
-        },
-        "SOL_JPY": {
-          "ask": 9249.0,
-          "bid": 9243.0,
-          "last": 9243.0,
-          "maker": 0.0,
-          "taker": 0.03
-        }
-      },
-      "bitbank": {
-        "BTC_JPY": {
-          "ask": 7714801.0,
-          "bid": 7714800.0,
-          "last": 7714801.0,
-          "maker": 0.0,
-          "taker": 0.1
-        },
-        "XRP_JPY": {
-          "ask": 126.218,
-          "bid": 126.217,
-          "last": 126.217,
-          "maker": -0.02,
-          "taker": 0.12
-        },
-        "ETH_JPY": {
-          "ask": 236522.0,
-          "bid": 236521.0,
-          "last": 236536.0,
-          "maker": -0.02,
-          "taker": 0.12
-        },
-        "SOL_JPY": {
-          "ask": 9260.2,
-          "bid": 9260.1,
-          "last": 9260.2,
-          "maker": -0.02,
-          "taker": 0.12
-        },
-        "DOGE_JPY": {
-          "ask": 7.732,
-          "bid": 7.731,
-          "last": 7.727,
-          "maker": -0.02,
-          "taker": 0.12
-        }
-      },
-      "bitflyer": {
-        "BTC_JPY": {
-          "ask": 7709927.0,
-          "bid": 7706884.0,
-          "last": 7709924.0,
-          "maker": 0.15,
-          "taker": 0.15
-        },
-        "ETH_JPY": {
-          "ask": 236249.0,
-          "bid": 236095.0,
-          "last": 236276.0,
-          "maker": 0.15,
-          "taker": 0.15
-        },
-        "XRP_JPY": {
-          "ask": 126.28,
-          "bid": 126.03,
-          "last": 126.13,
-          "maker": 0.15,
-          "taker": 0.15
-        }
-      },
-      "rsi_pairs": [
-        {
-          "pair": "BTC_JPY",
-          "name": "Bitcoin",
-          "source": "GMO",
-          "is_major": true,
-          "last": 7707319.0,
-          "rsi1h": 52.7,
-          "rsi4h": 49.8,
-          "rsi1d": 34.9,
-          "dev200": 1.84,
-          "chg1h": -0.04,
-          "chg24h": 1.58
-        },
-        {
-          "pair": "ETH_JPY",
-          "name": "Ethereum",
-          "source": "GMO",
-          "is_major": true,
-          "last": 236073.0,
-          "rsi1h": 51.5,
-          "rsi4h": 49.3,
-          "rsi1d": 37.8,
-          "dev200": 1.52,
-          "chg1h": -0.08,
-          "chg24h": 0.87
-        },
-        {
-          "pair": "XRP_JPY",
-          "name": "XRP",
-          "source": "GMO",
-          "is_major": true,
-          "last": 126.062,
-          "rsi1h": 50.9,
-          "rsi4h": 45.3,
-          "rsi1d": 35.3,
-          "dev200": 0.45,
-          "chg1h": 0.03,
-          "chg24h": 0.73
-        },
-        {
-          "pair": "SOL_JPY",
-          "name": "Solana",
-          "source": "GMO",
-          "is_major": true,
-          "last": 9243.0,
-          "rsi1h": 43.8,
-          "rsi4h": 39.0,
-          "rsi1d": 34.7,
-          "dev200": -3.12,
-          "chg1h": -0.04,
-          "chg24h": 0.15
-        },
-        {
-          "pair": "DOGE_JPY",
-          "name": "Dogecoin",
-          "source": "GMO",
-          "is_major": true,
-          "last": 7.724,
-          "rsi1h": 54.7,
-          "rsi4h": 46.3,
-          "rsi1d": 35.6,
-          "dev200": -0.16,
-          "chg1h": 0.18,
-          "chg24h": 1.22
-        },
-        {
-          "pair": "ADA_JPY",
-          "name": "Cardano",
-          "source": "GMO",
-          "is_major": true,
-          "last": 20.052,
-          "rsi1h": 45.0,
-          "rsi4h": 36.5,
-          "rsi1d": 32.7,
-          "dev200": -2.6,
-          "chg1h": 0.81,
-          "chg24h": -0.3
-        },
-        {
-          "pair": "BCH_JPY",
-          "name": "Bitcoin Cash",
-          "source": "GMO",
-          "is_major": true,
-          "last": 30129.0,
-          "rsi1h": 51.8,
-          "rsi4h": 50.4,
-          "rsi1d": 43.0,
-          "dev200": 3.14,
-          "chg1h": 0.67,
-          "chg24h": -0.89
-        },
-        {
-          "pair": "LTC_JPY",
-          "name": "Litecoin",
-          "source": "GMO",
-          "is_major": true,
-          "last": 6471.0,
-          "rsi1h": 63.9,
-          "rsi4h": 67.0,
-          "rsi1d": 48.7,
-          "dev200": 11.77,
-          "chg1h": -0.15,
-          "chg24h": 3.14
-        },
-        {
-          "pair": "SUI_JPY",
-          "name": "Sui",
-          "source": "GMO",
-          "is_major": true,
-          "last": 93.835,
-          "rsi1h": 50.3,
-          "rsi4h": 46.2,
-          "rsi1d": 36.4,
-          "dev200": -0.6,
-          "chg1h": 0.14,
-          "chg24h": 0.62
-        },
-        {
-          "pair": "AVAX_JPY",
-          "name": "Avalanche",
-          "source": "bitbank",
-          "is_major": true,
-          "last": 930.9,
-          "rsi1h": 50.9,
-          "rsi4h": 51.7,
-          "rsi1d": 38.3,
-          "dev200": 2.31,
-          "chg1h": 0.38,
-          "chg24h": 0.31
-        },
-        {
-          "pair": "APE_JPY",
-          "name": "ApeCoin",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 8.182,
-          "rsi1h": 47.7,
-          "rsi4h": 54.3,
-          "rsi1d": 37.8,
-          "dev200": 16.69,
-          "chg1h": -1.27,
-          "chg24h": 0.97
-        },
-        {
-          "pair": "ARB_JPY",
-          "name": "Arbitrum",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 15.958,
-          "rsi1h": 53.7,
-          "rsi4h": 45.4,
-          "rsi1d": 35.2,
-          "dev200": -3.4,
-          "chg1h": 0.06,
-          "chg24h": 0.32
-        },
-        {
-          "pair": "ASTR_JPY",
-          "name": "Astar",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 0.581,
-          "rsi1h": 43.6,
-          "rsi4h": 41.0,
-          "rsi1d": 33.0,
-          "dev200": -1.34,
-          "chg1h": -0.17,
-          "chg24h": -2.35
-        },
-        {
-          "pair": "ATOM_JPY",
-          "name": "Cosmos",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 161.983,
-          "rsi1h": 50.0,
-          "rsi4h": 44.6,
-          "rsi1d": 31.1,
-          "dev200": -5.4,
-          "chg1h": 0.0,
-          "chg24h": -0.99
-        },
-        {
-          "pair": "AXS_JPY",
-          "name": "Axie Infinity",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 81.733,
-          "rsi1h": 34.0,
-          "rsi4h": 40.4,
-          "rsi1d": 30.7,
-          "dev200": -1.33,
-          "chg1h": 0.0,
-          "chg24h": 0.3
-        },
-        {
-          "pair": "BAT_JPY",
-          "name": "Basic Attention",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 9.35,
-          "rsi1h": 57.6,
-          "rsi4h": 51.2,
-          "rsi1d": 29.6,
-          "dev200": -0.94,
-          "chg1h": 0.0,
-          "chg24h": 3.3
-        },
-        {
-          "pair": "BNB_JPY",
-          "name": "BNB",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 72943.0,
-          "rsi1h": 57.2,
-          "rsi4h": 50.8,
-          "rsi1d": 32.8,
-          "dev200": 1.31,
-          "chg1h": 0.0,
-          "chg24h": 0.88
-        },
-        {
-          "pair": "BOBA_JPY",
-          "name": "Boba Network",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 1.708,
-          "rsi1h": 41.9,
-          "rsi4h": 47.6,
-          "rsi1d": 27.6,
-          "dev200": 0.64,
-          "chg1h": 0.0,
-          "chg24h": -1.39
-        },
-        {
-          "pair": "CHZ_JPY",
-          "name": "Chiliz",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 1.109,
-          "rsi1h": 43.9,
-          "rsi4h": 43.2,
-          "rsi1d": 27.2,
-          "dev200": -2.3,
-          "chg1h": 0.0,
-          "chg24h": -0.27
-        },
-        {
-          "pair": "CYBER_JPY",
-          "name": "Cyber",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 27.0,
-          "rsi1h": 39.7,
-          "rsi4h": 36.6,
-          "rsi1d": 36.0,
-          "dev200": -0.44,
-          "chg1h": 0.0,
-          "chg24h": -2.39
-        },
-        {
-          "pair": "DAI_JPY",
-          "name": "Dai",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 161.35,
-          "rsi1h": 48.8,
-          "rsi4h": 56.9,
-          "rsi1d": 66.0,
-          "dev200": 0.23,
-          "chg1h": 0.0,
-          "chg24h": -0.09
-        },
-        {
-          "pair": "DOT_JPY",
-          "name": "Polkadot",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 88.0,
-          "rsi1h": 56.9,
-          "rsi4h": 51.1,
-          "rsi1d": 32.5,
-          "dev200": 3.15,
-          "chg1h": 0.0,
-          "chg24h": 0.54
-        },
-        {
-          "pair": "ENJ_JPY",
-          "name": "Enjin Coin",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 4.567,
-          "rsi1h": 100.0,
-          "rsi4h": 100.0,
-          "rsi1d": 44.4,
-          "dev200": -0.0,
-          "chg1h": 0.0,
-          "chg24h": 0.0
-        },
-        {
-          "pair": "FLR_JPY",
-          "name": "Flare",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 0.696,
-          "rsi1h": 59.8,
-          "rsi4h": 65.6,
-          "rsi1d": 43.1,
-          "dev200": 8.32,
-          "chg1h": 0.0,
-          "chg24h": 6.42
-        },
-        {
-          "pair": "GALA_JPY",
-          "name": "Gala",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 0.182,
-          "rsi1h": 48.6,
-          "rsi4h": 39.5,
-          "rsi1d": 37.0,
-          "dev200": -3.02,
-          "chg1h": 0.0,
-          "chg24h": -1.09
-        },
-        {
-          "pair": "GRT_JPY",
-          "name": "The Graph",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 2.294,
-          "rsi1h": 48.6,
-          "rsi4h": 44.1,
-          "rsi1d": 38.4,
-          "dev200": -1.68,
-          "chg1h": 0.0,
-          "chg24h": -0.48
-        },
-        {
-          "pair": "IMX_JPY",
-          "name": "Immutable",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 11.389,
-          "rsi1h": 50.0,
-          "rsi4h": 41.8,
-          "rsi1d": 27.5,
-          "dev200": -4.13,
-          "chg1h": 0.0,
-          "chg24h": -0.27
-        },
-        {
-          "pair": "KLAY_JPY",
-          "name": "Kaia",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 4.1979,
-          "rsi1h": 88.7,
-          "rsi4h": 68.3,
-          "rsi1d": 47.6,
-          "dev200": 9.03,
-          "chg1h": -0.05,
-          "chg24h": 11.94
-        },
-        {
-          "pair": "LINK_JPY",
-          "name": "Chainlink",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 1159.943,
-          "rsi1h": 49.2,
-          "rsi4h": 43.9,
-          "rsi1d": 31.7,
-          "dev200": -2.27,
-          "chg1h": -0.01,
-          "chg24h": -1.11
-        },
-        {
-          "pair": "LPT_JPY",
-          "name": "LPT",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 137.39,
-          "rsi1h": 43.3,
-          "rsi4h": 43.0,
-          "rsi1d": 33.0,
-          "dev200": -4.87,
-          "chg1h": 0.0,
-          "chg24h": -4.83
-        },
-        {
-          "pair": "MANA_JPY",
-          "name": "Decentraland",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 8.06,
-          "rsi1h": 41.0,
-          "rsi4h": 40.8,
-          "rsi1d": 37.8,
-          "dev200": 0.16,
-          "chg1h": 0.0,
-          "chg24h": -0.24
-        },
-        {
-          "pair": "MASK_JPY",
-          "name": "Mask Network",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 36.0,
-          "rsi1h": 31.4,
-          "rsi4h": 38.7,
-          "rsi1d": 32.2,
-          "dev200": -3.4,
-          "chg1h": 0.0,
-          "chg24h": -2.7
-        },
-        {
-          "pair": "MATIC_JPY",
-          "name": "Polygon",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 57.383,
-          "rsi1h": 100.0,
-          "rsi4h": 100.0,
-          "rsi1d": 100.0,
-          "dev200": 0.0,
-          "chg1h": 0.0,
-          "chg24h": 0.0
-        },
-        {
-          "pair": "MKR_JPY",
-          "name": "Maker",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 259371.0,
-          "rsi1h": 100.0,
-          "rsi4h": 100.0,
-          "rsi1d": 51.2,
-          "dev200": 0.0,
-          "chg1h": 0.0,
-          "chg24h": 0.0
-        },
-        {
-          "pair": "MONA_JPY",
-          "name": "Monacoin",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 7.627,
-          "rsi1h": 39.1,
-          "rsi4h": 52.4,
-          "rsi1d": 46.5,
-          "dev200": 3.65,
-          "chg1h": 0.0,
-          "chg24h": -1.28
-        },
-        {
-          "pair": "OAS_JPY",
-          "name": "Oasys",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 0.019,
-          "rsi1h": 41.7,
-          "rsi4h": 27.9,
-          "rsi1d": 19.2,
-          "dev200": -13.22,
-          "chg1h": 0.0,
-          "chg24h": -13.64
-        },
-        {
-          "pair": "OMG_JPY",
-          "name": "OMG Network",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 6.088,
-          "rsi1h": 51.0,
-          "rsi4h": 54.6,
-          "rsi1d": 49.9,
-          "dev200": 6.56,
-          "chg1h": 7.03,
-          "chg24h": -2.28
-        },
-        {
-          "pair": "OP_JPY",
-          "name": "Optimism",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 9.79,
-          "rsi1h": 39.9,
-          "rsi4h": 43.1,
-          "rsi1d": 31.7,
-          "dev200": -3.29,
-          "chg1h": 0.0,
-          "chg24h": -1.5
-        },
-        {
-          "pair": "POL_JPY",
-          "name": "Polygon",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 10.09,
-          "rsi1h": 54.3,
-          "rsi4h": 51.5,
-          "rsi1d": 34.6,
-          "dev200": 1.91,
-          "chg1h": 0.0,
-          "chg24h": -0.12
-        },
-        {
-          "pair": "QTUM_JPY",
-          "name": "Qtum",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 91.577,
-          "rsi1h": 46.8,
-          "rsi4h": 45.3,
-          "rsi1d": 40.0,
-          "dev200": 0.26,
-          "chg1h": 0.0,
-          "chg24h": 0.5
-        },
-        {
-          "pair": "RENDER_JPY",
-          "name": "Render",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 171.445,
-          "rsi1h": 49.7,
-          "rsi4h": 44.5,
-          "rsi1d": 35.3,
-          "dev200": -0.51,
-          "chg1h": 0.0,
-          "chg24h": -0.03
-        },
-        {
-          "pair": "RNDR_JPY",
-          "name": "RNDR",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 1337.808,
-          "rsi1h": 100.0,
-          "rsi4h": 100.0,
-          "rsi1d": 100.0,
-          "dev200": 0.0,
-          "chg1h": 0.0,
-          "chg24h": 0.0
-        },
-        {
-          "pair": "SAND_JPY",
-          "name": "The Sandbox",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 4.511,
-          "rsi1h": 41.1,
-          "rsi4h": 41.9,
-          "rsi1d": 33.9,
-          "dev200": -0.99,
-          "chg1h": 0.0,
-          "chg24h": -1.49
-        },
-        {
-          "pair": "SKY_JPY",
-          "name": "SKY",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 6.7862,
-          "rsi1h": 60.6,
-          "rsi4h": 49.2,
-          "rsi1d": 40.8,
-          "dev200": -2.38,
-          "chg1h": 0.11,
-          "chg24h": 4.37
-        },
-        {
-          "pair": "TRX_JPY",
-          "name": "TRON",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 44.1695,
-          "rsi1h": 70.1,
-          "rsi4h": 63.4,
-          "rsi1d": 40.8,
-          "dev200": 2.8,
-          "chg1h": 0.02,
-          "chg24h": 1.58
-        },
-        {
-          "pair": "XLM_JPY",
-          "name": "Stellar",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 19.95,
-          "rsi1h": 53.6,
-          "rsi4h": 55.8,
-          "rsi1d": 47.1,
-          "dev200": 3.99,
-          "chg1h": 0.11,
-          "chg24h": 0.53
-        },
-        {
-          "pair": "XYM_JPY",
-          "name": "Symbol",
-          "source": "bitbank",
-          "is_major": false,
-          "last": 0.353,
-          "rsi1h": 40.9,
-          "rsi4h": 53.5,
-          "rsi1d": 49.4,
-          "dev200": 4.56,
-          "chg1h": -0.28,
-          "chg24h": 0.28
-        }
+    // ==================== AFFILIATE LINKS CONFIG (ASP承認後にURLを貼るだけ) ====================
+    // URLが空文字 ("") の項目は画面に一切表示されません。
+    // ASP発行URLを貼り付けると、スプレッド比較表・税金タブ・レバタブに控えめな「公式 ↗」リンクが自動表示されます。
+    const AFFILIATE_LINKS = {
+      gmo_spot:  { url: '', label: 'GMOコイン公式' },
+      gmo_lev:   { url: '', label: 'GMOコイン公式' },
+      bitbank:   { url: '', label: 'bitbank公式' },
+      bitflyer:  { url: '', label: 'bitFlyer公式' },
+      coincheck: { url: '', label: 'Coincheck公式' },
+      bittrade:  { url: '', label: 'BitTrade公式' },
+      zaif:      { url: '', label: 'Zaif公式' },
+      btcbox:    { url: '', label: 'BTCBOX公式' },
+      tax_tools: [
+        { name: 'クリプタクト', desc: '仮想通貨の損益計算・確定申告を自動化（無料プランあり）', url: '' },
+        { name: 'Gtax', desc: '国内・海外取引所の損益計算に対応', url: '' }
       ]
     };
+
+    let MARKET_SNAPSHOT = {"fetched_at_jst": "2026-12-13 10:38 JST", "gmo_spot": {"BTC_JPY": {"ask": 7724424.0, "bid": 7722258.0, "last": 7724227.0, "maker": -0.01, "taker": 0.05}, "ETH_JPY": {"ask": 236761.0, "bid": 236700.0, "last": 236783.0, "maker": -0.01, "taker": 0.05}, "XRP_JPY": {"ask": 126.25, "bid": 126.24, "last": 126.3, "maker": -0.01, "taker": 0.05}, "DOGE_JPY": {"ask": 7.733, "bid": 7.731, "last": 7.733, "maker": -0.03, "taker": 0.09}, "SOL_JPY": {"ask": 9262.0, "bid": 9260.0, "last": 9260.0, "maker": -0.03, "taker": 0.09}}, "gmo_lev": {"BTC_JPY": {"ask": 7724926.0, "bid": 7722276.0, "last": 7723262.0, "maker": 0.0, "taker": 0.03}, "ETH_JPY": {"ask": 236540.0, "bid": 236402.0, "last": 236548.0, "maker": 0.0, "taker": 0.03}, "XRP_JPY": {"ask": 126.128, "bid": 126.084, "last": 126.127, "maker": 0.0, "taker": 0.03}, "DOGE_JPY": {"ask": 7.729, "bid": 7.725, "last": 7.731, "maker": 0.0, "taker": 0.03}, "SOL_JPY": {"ask": 9253.0, "bid": 9245.0, "last": 9243.0, "maker": 0.0, "taker": 0.03}}, "bitbank": {"BTC_JPY": {"ask": 7727746.0, "bid": 7726518.0, "last": 7725259.0, "maker": 0.0, "taker": 0.1}, "XRP_JPY": {"ask": 126.326, "bid": 126.325, "last": 126.352, "maker": -0.02, "taker": 0.12}, "ETH_JPY": {"ask": 236777.0, "bid": 236776.0, "last": 236980.0, "maker": -0.02, "taker": 0.12}, "SOL_JPY": {"ask": 9269.1, "bid": 9269.0, "last": 9269.1, "maker": -0.02, "taker": 0.12}, "DOGE_JPY": {"ask": 7.74, "bid": 7.739, "last": 7.74, "maker": -0.02, "taker": 0.12}}, "bitflyer": {"BTC_JPY": {"ask": 7722337.0, "bid": 7719322.0, "last": 7722337.0, "maker": 0.15, "taker": 0.15}, "ETH_JPY": {"ask": 236630.0, "bid": 236440.0, "last": 236657.0, "maker": 0.15, "taker": 0.15}, "XRP_JPY": {"ask": 126.33, "bid": 126.21, "last": 126.13, "maker": 0.15, "taker": 0.15}}, "coincheck": {"BTC_JPY": {"ask": 7723207.0, "bid": 7722639.0, "last": 7722718.0, "maker": 0.0, "taker": 0.0}, "ETH_JPY": {"ask": 236782.0, "bid": 236582.0, "last": 236737.0, "maker": 0.0, "taker": 0.0}, "XRP_JPY": {"ask": 126.396, "bid": 126.254, "last": 126.267, "maker": 0.0, "taker": 0.0}, "DOGE_JPY": {"ask": 7.758, "bid": 7.741, "last": 7.758, "maker": 0.0, "taker": 0.0}}, "bittrade": {"BTC_JPY": {"ask": 7728581.0, "bid": 7722051.0, "last": 7723357.0, "maker": 0.0, "taker": 0.1}, "ETH_JPY": {"ask": 236850.0, "bid": 236630.0, "last": 236854.0, "maker": 0.0, "taker": 0.1}, "XRP_JPY": {"ask": 126.476, "bid": 126.278, "last": 126.476, "maker": 0.0, "taker": 0.1}, "SOL_JPY": {"ask": 9074.0, "bid": 9038.0, "last": 9065.0, "maker": 0.0, "taker": 0.1}, "DOGE_JPY": {"ask": 7.5799, "bid": 7.5421, "last": 7.5515, "maker": 0.0, "taker": 0.1}}, "zaif": {"BTC_JPY": {"ask": 7735500.0, "bid": 7724790.0, "last": 7723370.0, "maker": 0.0, "taker": 0.1}, "ETH_JPY": {"ask": 237760.0, "bid": 237065.0, "last": 237030.0, "maker": 0.0, "taker": 0.1}}, "btcbox": {"BTC_JPY": {"ask": 7727579.0, "bid": 7727256.0, "last": 7727250.0, "maker": 0.05, "taker": 0.05}, "ETH_JPY": {"ask": 236801.0, "bid": 236800.0, "last": 236830.0, "maker": 0.1, "taker": 0.1}}, "rsi_pairs": [{"pair": "BTC_JPY", "name": "Bitcoin", "source": "GMO", "is_major": true, "last": 7724926.0, "rsi1h": 55.1, "rsi4h": 50.6, "rsi1d": 35.1, "dev200": 2.08, "chg1h": 0.19, "chg24h": 1.81}, {"pair": "ETH_JPY", "name": "Ethereum", "source": "GMO", "is_major": true, "last": 236548.0, "rsi1h": 54.0, "rsi4h": 50.1, "rsi1d": 38.1, "dev200": 1.72, "chg1h": 0.12, "chg24h": 1.07}, {"pair": "XRP_JPY", "name": "XRP", "source": "GMO", "is_major": true, "last": 126.127, "rsi1h": 51.5, "rsi4h": 45.5, "rsi1d": 35.3, "dev200": 0.5, "chg1h": 0.09, "chg24h": 0.78}, {"pair": "SOL_JPY", "name": "Solana", "source": "GMO", "is_major": true, "last": 9243.0, "rsi1h": 43.8, "rsi4h": 39.0, "rsi1d": 34.7, "dev200": -3.12, "chg1h": -0.04, "chg24h": 0.15}, {"pair": "DOGE_JPY", "name": "Dogecoin", "source": "GMO", "is_major": true, "last": 7.731, "rsi1h": 55.5, "rsi4h": 46.6, "rsi1d": 35.7, "dev200": -0.07, "chg1h": 0.27, "chg24h": 1.31}, {"pair": "ADA_JPY", "name": "Cardano", "source": "GMO", "is_major": true, "last": 20.052, "rsi1h": 45.0, "rsi4h": 36.5, "rsi1d": 32.7, "dev200": -2.6, "chg1h": 0.81, "chg24h": -0.3}, {"pair": "BCH_JPY", "name": "Bitcoin Cash", "source": "GMO", "is_major": true, "last": 30031.0, "rsi1h": 49.5, "rsi4h": 49.4, "rsi1d": 42.7, "dev200": 2.85, "chg1h": -0.33, "chg24h": -2.5}, {"pair": "LTC_JPY", "name": "Litecoin", "source": "GMO", "is_major": true, "last": 6474.0, "rsi1h": 64.3, "rsi4h": 67.1, "rsi1d": 48.7, "dev200": 11.82, "chg1h": -0.11, "chg24h": 3.19}, {"pair": "SUI_JPY", "name": "Sui", "source": "GMO", "is_major": true, "last": 93.912, "rsi1h": 50.9, "rsi4h": 46.5, "rsi1d": 36.5, "dev200": -0.52, "chg1h": 0.22, "chg24h": 0.7}, {"pair": "AVAX_JPY", "name": "Avalanche", "source": "bitbank", "is_major": true, "last": 930.985, "rsi1h": 51.0, "rsi4h": 51.7, "rsi1d": 38.4, "dev200": 2.32, "chg1h": 0.39, "chg24h": 0.32}, {"pair": "APE_JPY", "name": "ApeCoin", "source": "bitbank", "is_major": false, "last": 8.207, "rsi1h": 48.6, "rsi4h": 54.7, "rsi1d": 38.0, "dev200": 17.05, "chg1h": -0.97, "chg24h": 1.28}, {"pair": "ARB_JPY", "name": "Arbitrum", "source": "bitbank", "is_major": false, "last": 15.923, "rsi1h": 52.1, "rsi4h": 44.8, "rsi1d": 34.9, "dev200": -3.61, "chg1h": -0.16, "chg24h": 0.1}, {"pair": "ASTR_JPY", "name": "Astar", "source": "bitbank", "is_major": false, "last": 0.583, "rsi1h": 45.6, "rsi4h": 42.2, "rsi1d": 33.5, "dev200": -1.0, "chg1h": 0.17, "chg24h": -2.02}, {"pair": "ATOM_JPY", "name": "Cosmos", "source": "bitbank", "is_major": false, "last": 161.983, "rsi1h": 50.0, "rsi4h": 44.6, "rsi1d": 31.1, "dev200": -5.4, "chg1h": 0.0, "chg24h": -0.99}, {"pair": "AXS_JPY", "name": "Axie Infinity", "source": "bitbank", "is_major": false, "last": 81.733, "rsi1h": 34.0, "rsi4h": 40.4, "rsi1d": 30.7, "dev200": -1.33, "chg1h": 0.0, "chg24h": 0.3}, {"pair": "BAT_JPY", "name": "Basic Attention", "source": "bitbank", "is_major": false, "last": 9.35, "rsi1h": 57.6, "rsi4h": 51.2, "rsi1d": 29.6, "dev200": -0.94, "chg1h": 0.0, "chg24h": 3.3}, {"pair": "BNB_JPY", "name": "BNB", "source": "bitbank", "is_major": false, "last": 72943.0, "rsi1h": 57.2, "rsi4h": 50.8, "rsi1d": 32.8, "dev200": 1.31, "chg1h": 0.0, "chg24h": 0.88}, {"pair": "BOBA_JPY", "name": "Boba Network", "source": "bitbank", "is_major": false, "last": 1.708, "rsi1h": 41.9, "rsi4h": 47.6, "rsi1d": 27.6, "dev200": 0.64, "chg1h": 0.0, "chg24h": -1.39}, {"pair": "CHZ_JPY", "name": "Chiliz", "source": "bitbank", "is_major": false, "last": 1.109, "rsi1h": 43.9, "rsi4h": 43.2, "rsi1d": 27.2, "dev200": -2.3, "chg1h": 0.0, "chg24h": -0.27}, {"pair": "CYBER_JPY", "name": "Cyber", "source": "bitbank", "is_major": false, "last": 26.99, "rsi1h": 39.3, "rsi4h": 36.5, "rsi1d": 35.9, "dev200": -0.47, "chg1h": -0.04, "chg24h": -2.42}, {"pair": "DAI_JPY", "name": "Dai", "source": "bitbank", "is_major": false, "last": 161.35, "rsi1h": 48.8, "rsi4h": 56.9, "rsi1d": 66.0, "dev200": 0.23, "chg1h": 0.0, "chg24h": -0.09}, {"pair": "DOT_JPY", "name": "Polkadot", "source": "bitbank", "is_major": false, "last": 87.88, "rsi1h": 54.8, "rsi4h": 50.7, "rsi1d": 32.2, "dev200": 3.01, "chg1h": -0.14, "chg24h": 0.4}, {"pair": "ENJ_JPY", "name": "Enjin Coin", "source": "bitbank", "is_major": false, "last": 4.567, "rsi1h": 100.0, "rsi4h": 100.0, "rsi1d": 44.4, "dev200": -0.0, "chg1h": 0.0, "chg24h": 0.0}, {"pair": "FLR_JPY", "name": "Flare", "source": "bitbank", "is_major": false, "last": 0.694, "rsi1h": 58.3, "rsi4h": 64.9, "rsi1d": 42.7, "dev200": 8.01, "chg1h": -0.29, "chg24h": 6.12}, {"pair": "GALA_JPY", "name": "Gala", "source": "bitbank", "is_major": false, "last": 0.183, "rsi1h": 51.9, "rsi4h": 41.9, "rsi1d": 37.7, "dev200": -2.49, "chg1h": 0.55, "chg24h": -0.54}, {"pair": "GRT_JPY", "name": "The Graph", "source": "bitbank", "is_major": false, "last": 2.327, "rsi1h": 60.1, "rsi4h": 48.6, "rsi1d": 40.3, "dev200": -0.28, "chg1h": 1.44, "chg24h": 0.95}, {"pair": "IMX_JPY", "name": "Immutable", "source": "bitbank", "is_major": false, "last": 11.389, "rsi1h": 50.0, "rsi4h": 41.8, "rsi1d": 27.5, "dev200": -4.13, "chg1h": 0.0, "chg24h": -0.27}, {"pair": "KLAY_JPY", "name": "Kaia", "source": "bitbank", "is_major": false, "last": 3.9338, "rsi1h": 54.5, "rsi4h": 55.0, "rsi1d": 40.8, "dev200": 2.2, "chg1h": -6.34, "chg24h": 4.9}, {"pair": "LINK_JPY", "name": "Chainlink", "source": "bitbank", "is_major": false, "last": 1161.399, "rsi1h": 50.3, "rsi4h": 44.4, "rsi1d": 31.9, "dev200": -2.15, "chg1h": 0.11, "chg24h": -0.99}, {"pair": "LPT_JPY", "name": "LPT", "source": "bitbank", "is_major": false, "last": 138.95, "rsi1h": 46.3, "rsi4h": 44.5, "rsi1d": 34.4, "dev200": -3.8, "chg1h": 1.14, "chg24h": -3.75}, {"pair": "MANA_JPY", "name": "Decentraland", "source": "bitbank", "is_major": false, "last": 8.06, "rsi1h": 41.0, "rsi4h": 40.8, "rsi1d": 37.8, "dev200": 0.16, "chg1h": 0.0, "chg24h": -0.24}, {"pair": "MASK_JPY", "name": "Mask Network", "source": "bitbank", "is_major": false, "last": 36.0, "rsi1h": 31.4, "rsi4h": 38.7, "rsi1d": 32.2, "dev200": -3.4, "chg1h": 0.0, "chg24h": -2.7}, {"pair": "MATIC_JPY", "name": "Polygon", "source": "bitbank", "is_major": false, "last": 57.383, "rsi1h": 100.0, "rsi4h": 100.0, "rsi1d": 100.0, "dev200": 0.0, "chg1h": 0.0, "chg24h": 0.0}, {"pair": "MKR_JPY", "name": "Maker", "source": "bitbank", "is_major": false, "last": 259371.0, "rsi1h": 100.0, "rsi4h": 100.0, "rsi1d": 51.2, "dev200": 0.0, "chg1h": 0.0, "chg24h": 0.0}, {"pair": "MONA_JPY", "name": "Monacoin", "source": "bitbank", "is_major": false, "last": 7.626, "rsi1h": 39.0, "rsi4h": 52.4, "rsi1d": 46.5, "dev200": 3.64, "chg1h": -0.01, "chg24h": -1.29}, {"pair": "OAS_JPY", "name": "Oasys", "source": "bitbank", "is_major": false, "last": 0.018, "rsi1h": 36.1, "rsi4h": 23.6, "rsi1d": 17.8, "dev200": -17.77, "chg1h": -5.26, "chg24h": -18.18}, {"pair": "OMG_JPY", "name": "OMG Network", "source": "bitbank", "is_major": false, "last": 6.088, "rsi1h": 51.0, "rsi4h": 54.6, "rsi1d": 49.9, "dev200": 6.56, "chg1h": 7.03, "chg24h": -2.28}, {"pair": "OP_JPY", "name": "Optimism", "source": "bitbank", "is_major": false, "last": 9.929, "rsi1h": 55.0, "rsi4h": 46.9, "rsi1d": 33.8, "dev200": -1.93, "chg1h": 1.42, "chg24h": -0.1}, {"pair": "POL_JPY", "name": "Polygon", "source": "bitbank", "is_major": false, "last": 10.085, "rsi1h": 53.8, "rsi4h": 51.3, "rsi1d": 34.5, "dev200": 1.86, "chg1h": -0.05, "chg24h": -0.17}, {"pair": "QTUM_JPY", "name": "Qtum", "source": "bitbank", "is_major": false, "last": 91.577, "rsi1h": 46.8, "rsi4h": 45.3, "rsi1d": 40.0, "dev200": 0.26, "chg1h": 0.0, "chg24h": 0.5}, {"pair": "RENDER_JPY", "name": "Render", "source": "bitbank", "is_major": false, "last": 171.445, "rsi1h": 49.7, "rsi4h": 44.5, "rsi1d": 35.3, "dev200": -0.51, "chg1h": 0.0, "chg24h": -0.03}, {"pair": "RNDR_JPY", "name": "RNDR", "source": "bitbank", "is_major": false, "last": 1337.808, "rsi1h": 100.0, "rsi4h": 100.0, "rsi1d": 100.0, "dev200": 0.0, "chg1h": 0.0, "chg24h": 0.0}, {"pair": "SAND_JPY", "name": "The Sandbox", "source": "bitbank", "is_major": false, "last": 4.511, "rsi1h": 41.1, "rsi4h": 41.9, "rsi1d": 33.9, "dev200": -0.99, "chg1h": 0.0, "chg24h": -1.49}, {"pair": "SKY_JPY", "name": "SKY", "source": "bitbank", "is_major": false, "last": 6.7862, "rsi1h": 60.6, "rsi4h": 49.2, "rsi1d": 40.8, "dev200": -2.38, "chg1h": 0.11, "chg24h": 4.37}, {"pair": "TRX_JPY", "name": "TRON", "source": "bitbank", "is_major": false, "last": 44.182, "rsi1h": 70.5, "rsi4h": 63.6, "rsi1d": 40.8, "dev200": 2.82, "chg1h": 0.05, "chg24h": 1.61}, {"pair": "XLM_JPY", "name": "Stellar", "source": "bitbank", "is_major": false, "last": 19.911, "rsi1h": 51.8, "rsi4h": 55.1, "rsi1d": 46.9, "dev200": 3.79, "chg1h": -0.09, "chg24h": 0.34}, {"pair": "XYM_JPY", "name": "Symbol", "source": "bitbank", "is_major": false, "last": 0.353, "rsi1h": 40.9, "rsi4h": 53.5, "rsi1d": 49.4, "dev200": 4.56, "chg1h": -0.28, "chg24h": 0.28}]};
 
     // Official 2027 US Macro Events (UTC) from Fed & BLS schedules
     const MACRO_EVENTS_UTC = [
@@ -2157,7 +1520,11 @@
         { key: 'gmo_spot', label: 'GMOコイン（取引所・現物）', badge: '板取引' },
         { key: 'gmo_lev', label: 'GMOコイン（取引所・レバ）', badge: 'レバ2倍' },
         { key: 'bitbank', label: 'bitbank（取引所・現物）', badge: '板取引' },
-        { key: 'bitflyer', label: 'bitFlyer（Lightning現物）', badge: '板取引' }
+        { key: 'bitflyer', label: 'bitFlyer（Lightning現物）', badge: '板取引' },
+        { key: 'coincheck', label: 'Coincheck（取引所・現物）', badge: '板取引' },
+        { key: 'bittrade', label: 'BitTrade（取引所・現物）', badge: '板取引' },
+        { key: 'zaif', label: 'Zaif（取引所・現物）', badge: '板取引' },
+        { key: 'btcbox', label: 'BTCBOX（取引所・現物）', badge: '板取引' }
       ];
       sources.forEach(src => {
         const d = MARKET_SNAPSHOT[src.key] && MARKET_SNAPSHOT[src.key][spreadPair];
@@ -2167,7 +1534,7 @@
         const feePct = isMaker ? d.maker : d.taker;
         const totalPct = isMaker ? (feePct * 2) : (spreadPct + feePct * 2);
         const totalYen = amount * (totalPct / 100);
-        rows.push({ label: src.label, badge: src.badge, bid: d.bid, ask: d.ask, spreadPct, feePct, totalPct, totalYen });
+        rows.push({ key: src.key, label: src.label, badge: src.badge, bid: d.bid, ask: d.ask, spreadPct, feePct, totalPct, totalYen });
       });
       rows.sort((a, b) => a.totalYen - b.totalYen);
       return { rows, amount, isMaker };
@@ -2188,6 +1555,7 @@
                 ${isBest ? '<span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-bold">最安</span>' : ''}
                 <span class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">${r.label}</span>
                 <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${r.badge}</span>
+                ${AFFILIATE_LINKS[r.key]?.url ? `<a href="${AFFILIATE_LINKS[r.key].url}" target="_blank" rel="noopener noreferrer sponsored" class="inline-flex items-center px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-600 dark:text-blue-400 text-[10px] font-bold transition">公式 ↗</a>` : ''}
               </div>
             </td>
             <td class="py-3 px-4 text-right tabular-nums text-xs sm:text-sm">${fmtPrice(r.bid)}</td>
@@ -2208,6 +1576,65 @@
         document.getElementById('shockDiffText').textContent = `板取引を使うだけで1往復あたり約 ${fmtYen(shopCost - best.totalYen)} のコスト差になります。`;
       }
       document.getElementById('spreadMetaInfo').textContent = `計測時刻: ${MARKET_SNAPSHOT.fetched_at_jst} ｜ 計算式: ${isMaker ? 'Maker往復手数料（板待ち前提）' : '(Ask-Bid)÷仲値 + Taker往復手数料'}`;
+      renderBestBuyBoard(amount, isMaker);
+    }
+
+    function renderBestBuyBoard(amount, isMaker) {
+      const tbody = document.getElementById('bestBuyTableBody');
+      const badge = document.getElementById('bestBuyModeBadge');
+      if (!tbody) return;
+      if (badge) badge.textContent = isMaker ? '国内7社 指値(Maker) 実質買値比較' : '国内7社 成行(Taker) 実質買値比較';
+
+      const exDefs = [
+        { key: 'gmo_spot', name: 'GMOコイン' },
+        { key: 'bitbank', name: 'bitbank' },
+        { key: 'bitflyer', name: 'bitFlyer' },
+        { key: 'coincheck', name: 'Coincheck' },
+        { key: 'bittrade', name: 'BitTrade' },
+        { key: 'zaif', name: 'Zaif' },
+        { key: 'btcbox', name: 'BTCBOX' }
+      ];
+      const pairs = ['BTC_JPY', 'ETH_JPY', 'XRP_JPY', 'SOL_JPY', 'DOGE_JPY'];
+
+      tbody.innerHTML = pairs.map(pair => {
+        const cands = exDefs.map(ex => {
+          const obj = MARKET_SNAPSHOT[ex.key]?.[pair];
+          if (!obj) return null;
+          const base = isMaker ? obj.bid : obj.ask;
+          const fee = isMaker ? obj.maker : obj.taker;
+          return { name: ex.name, base, fee, eff: base * (1 + fee / 100) };
+        }).filter(Boolean).sort((a, b) => a.eff - b.eff);
+
+        if (cands.length === 0) return '';
+        const best = cands[0];
+        const worst = cands[cands.length - 1];
+        const diffPct = worst.eff > 0 ? ((worst.eff - best.eff) / worst.eff) * 100 : 0;
+        const diffYen = amount * (diffPct / 100);
+
+        const chipsHtml = cands.map((c, idx) => {
+          const isWin = idx === 0;
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] tabular-nums border ${
+            isWin
+              ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300 font-extrabold'
+              : 'bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+          }"><span>${idx + 1}.${c.name}</span><span class="font-bold">${fmtPrice(c.eff)}円</span></span>`;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+            <td class="py-3 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap"><div class="flex items-center gap-2">${getCoinIcon(pair, 20)}<span>${pair.replace('_', '/')}</span></div></td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <div class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-extrabold text-[11px]">${best.name}</div>
+              <div class="text-xs font-extrabold text-slate-900 dark:text-white tabular-nums mt-0.5">${fmtPrice(best.eff)}円</div>
+            </td>
+            <td class="py-3 px-3"><div class="flex flex-wrap gap-1.5">${chipsHtml}</div></td>
+            <td class="py-3 px-4 text-right tabular-nums whitespace-nowrap">
+              <div class="font-extrabold text-emerald-700 dark:text-emerald-400">${fmtYen(diffYen)} お得</div>
+              <div class="text-[10px] text-slate-400">(${cands.length}社比較・${diffPct.toFixed(3)}%差)</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function exportSpreadShareCard() {
@@ -2343,6 +1770,81 @@
       return { bg: 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white border-slate-200 dark:border-slate-800', tag: '中立圏', sub: 'text-slate-500 dark:text-slate-400' };
     }
 
+    function getFavPairs() {
+      try {
+        const raw = localStorage.getItem('cryptocalc_fav_pairs');
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function toggleFavPair(pair) {
+      const cur = new Set(getFavPairs());
+      let added = false;
+      if (cur.has(pair)) {
+        cur.delete(pair);
+      } else {
+        cur.add(pair);
+        added = true;
+      }
+      try {
+        localStorage.setItem('cryptocalc_fav_pairs', JSON.stringify([...cur]));
+      } catch (e) {}
+      renderRsiBoard();
+      showToast(`${pair.replace('_', '/')} を${added ? 'お気に入りに追加' : 'お気に入りから解除'}しました`);
+    }
+
+    function calcAvgCost() {
+      const curP = parseFloat(document.getElementById('avgCurPrice')?.value) || 0;
+      const curQ = parseFloat(document.getElementById('avgCurQty')?.value) || 0;
+      const addP = parseFloat(document.getElementById('avgAddPrice')?.value) || 0;
+      const addY = parseFloat(document.getElementById('avgAddYen')?.value) || 0;
+
+      const curCost = curP * curQ;
+      const addQ = addP > 0 ? addY / addP : 0;
+      const totCost = curCost + addY;
+      const totQ = curQ + addQ;
+      const newAvg = totQ > 0 ? totCost / totQ : 0;
+
+      const diffYen = newAvg - curP;
+      const diffPct = curP > 0 ? (diffYen / curP) * 100 : 0;
+
+      const oldNeedPct = addP > 0 ? ((curP - addP) / addP) * 100 : 0;
+      const newNeedPct = addP > 0 ? ((newAvg - addP) / addP) * 100 : 0;
+
+      document.getElementById('avgNewPriceOut').textContent = newAvg > 0 ? `${fmtPrice(newAvg)}円` : '-';
+      document.getElementById('avgPriceDiffOut').textContent = curP > 0
+        ? `現在単価比 ${diffYen >= 0 ? '+' : ''}${fmtPrice(diffYen)}円 (${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(2)}%)`
+        : '数値を入力してください';
+
+      if (newNeedPct <= 0 && newAvg > 0) {
+        document.getElementById('avgBreakevenOut').textContent = 'すでに含み益圏';
+        document.getElementById('avgBreakevenSub').textContent = `買い増し単価時点で +${Math.abs(newNeedPct).toFixed(2)}% の余裕`;
+      } else {
+        document.getElementById('avgBreakevenOut').textContent = `+${newNeedPct.toFixed(2)}%`;
+        document.getElementById('avgBreakevenSub').textContent = `買い増し前 (+${Math.max(0, oldNeedPct).toFixed(2)}%) から ${(oldNeedPct - newNeedPct).toFixed(2)}pt 短縮`;
+      }
+
+      document.getElementById('avgTotalCostOut').textContent = fmtYen(totCost);
+      document.getElementById('avgTotalQtyOut').textContent = `合計 ${totQ.toFixed(5).replace(/\.?0+$/, '') || '0'} 枚（今回 +${addQ.toFixed(5).replace(/\.?0+$/, '') || '0'} 枚）`;
+
+      const hintEl = document.getElementById('avgReverseHint');
+      if (curP > addP && addP > 0 && curQ > 0) {
+        const targetAvg = addP * 1.05;
+        if (curP > targetAvg) {
+          const reqQty = (curQ * (curP - targetAvg)) / (targetAvg - addP);
+          const reqYen = reqQty * addP;
+          hintEl.innerHTML = `<strong>逆算ヒント:</strong> 買い増し単価（${fmtPrice(addP)}円）から <strong>+5.0%</strong> 上昇でプラ転させるには、約 <strong>${fmtYen(reqYen)}</strong> の買い増しが必要です。`;
+        } else {
+          hintEl.innerHTML = `<strong>逆算ヒント:</strong> 現在の平均取得単価はすでに買い増し単価から +5.0% 以内（+${oldNeedPct.toFixed(2)}%）です。`;
+        }
+      } else {
+        hintEl.innerHTML = `<strong>ヒント:</strong> 現在の平均取得単価より低い買い増し単価を入力すると、+5%でプラ転させるための必要資金を自動逆算します。`;
+      }
+    }
+
     function renderRsiBoard() {
       renderMacroCountdown();
       const sortBy = document.getElementById('rsiSort').value;
@@ -2362,29 +1864,43 @@
       else if (sortBy === 'dev_asc') list.sort((a, b) => a.dev200 - b.dev200);
       else if (sortBy === 'lag_asc') list.sort((a, b) => a.lagDiff - b.lagDiff);
 
+      const favSet = new Set(getFavPairs());
       const totalEl = document.getElementById('rsiTotalCount');
       const allCntEl = document.getElementById('fltAllCount');
+      const favCntEl = document.getElementById('fltFavCount');
       if (totalEl) totalEl.textContent = String(list.length);
       if (allCntEl) allCntEl.textContent = String(list.length);
+      if (favCntEl) favCntEl.textContent = String(favSet.size);
 
       const searchQ = (document.getElementById('rsiSearchInput')?.value || '').trim().toLowerCase();
       let displayList = list;
       if (searchQ) {
         displayList = list.filter(p => p.pair.toLowerCase().includes(searchQ) || (p.name || '').toLowerCase().includes(searchQ));
+      } else if (rsiFilter === 'fav') {
+        displayList = list.filter(p => favSet.has(p.pair));
       } else if (rsiFilter === 'major') {
         displayList = list.filter(p => p.is_major || MAJOR_ORDER.includes(p.pair));
       } else if (rsiFilter === 'extreme') {
         displayList = list.filter(p => p.rsi <= 35 || p.rsi >= 65);
       }
 
+      const emptyMsg = rsiFilter === 'fav'
+        ? 'お気に入り銘柄がまだ登録されていません。気になる銘柄カードの「☆」をタップするとここに固定されます。'
+        : '該当する銘柄がありません（フィルターまたは検索条件を変更してください）。';
+
       const grid = document.getElementById('rsiHeatmapGrid');
       grid.innerHTML = displayList.length === 0
-        ? '<div class="col-span-full text-center py-8 text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">該当する銘柄がありません（フィルターまたは検索条件を変更してください）。</div>'
+        ? `<div class="col-span-full text-center py-8 text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">${emptyMsg}</div>`
         : displayList.map(p => {
         const st = getRsiStyle(p.rsi);
+        const isFav = favSet.has(p.pair);
+        const isSolid = p.rsi <= 25 || p.rsi >= 75;
+        const starCls = isFav
+          ? (isSolid ? 'text-amber-300 bg-black/20' : 'text-amber-500 bg-amber-100/80 dark:bg-amber-900/40')
+          : (isSolid ? 'text-white/70 hover:text-amber-300 bg-black/15' : 'text-slate-400 hover:text-amber-500 bg-slate-100 dark:bg-slate-800');
         return `
           <div class="rounded-2xl border p-4 shadow-sm transition ${st.bg}">
-            <div class="flex items-start justify-between">
+            <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 ${getCoinIcon(p.pair, 32)}
                 <div>
@@ -2392,7 +1908,10 @@
                   <div class="text-[11px] ${st.sub}">${p.name} <span class="opacity-70">· ${p.source || 'GMO'}</span></div>
                 </div>
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10">${st.tag}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10">${st.tag}</span>
+                <button type="button" data-fav-pair="${p.pair}" title="${isFav ? 'お気に入り解除' : 'お気に入り登録'}" aria-label="${p.pair.replace('_', '/')} お気に入り切替" class="w-6 h-6 rounded-full flex items-center justify-center text-sm leading-none transition ${starCls}">${isFav ? '★' : '☆'}</button>
+              </div>
             </div>
             <div class="mt-3 flex items-baseline justify-between">
               <div>
@@ -2651,26 +2170,41 @@ GMOコイン現物板スプレッド: ${gmoSp}%
         document.getElementById('orderTaker').className = 'px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300';
         renderSpread();
       });
-      document.getElementById('btnDownloadSpreadCard').addEventListener('click', exportSpreadShareCard);
-      document.getElementById('btnRefreshLive').addEventListener('click', tryFetchLivePublicApi);
-      document.getElementById('jsonSnapshotInput').addEventListener('change', (ev) => {
-        const file = ev.target.files && ev.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            if (parsed.fetched_at_jst) MARKET_SNAPSHOT = { ...MARKET_SNAPSHOT, ...parsed };
-            document.getElementById('snapshotBadge').textContent = '実測データ: ' + MARKET_SNAPSHOT.fetched_at_jst;
+      async function fetchLiveSpreadFromWorker(silent = false) {
+        if (!window.location.protocol.startsWith('http')) {
+          if (!silent) showToast('本番サイト上で最新板（1分キャッシュ）を取得できます');
+          return;
+        }
+        const btn = document.getElementById('btnFetchWorkerLive');
+        if (btn && !silent) btn.disabled = true;
+        try {
+          const res = await fetch('/api/live', { cache: 'default' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const live = await res.json();
+          const exKeys = ['gmo_spot', 'gmo_lev', 'bitbank', 'bitflyer', 'coincheck', 'bittrade', 'zaif', 'btcbox'];
+          let updatedCount = 0;
+          exKeys.forEach(k => {
+            if (live[k] && Object.keys(live[k]).length > 0) {
+              MARKET_SNAPSHOT[k] = { ...(MARKET_SNAPSHOT[k] || {}), ...live[k] };
+              updatedCount++;
+            }
+          });
+          if (live.fetched_at_jst && updatedCount > 0) {
+            MARKET_SNAPSHOT.fetched_at_jst = live.fetched_at_jst;
+            const snapBadge = document.getElementById('snapshotBadge');
+            if (snapBadge) snapBadge.textContent = '実測データ: ' + live.fetched_at_jst;
             renderSpread();
-            renderRsiBoard();
-            showToast('JSONスナップショットを読み込みました');
-          } catch (e) {
-            showToast('JSONの形式が正しくありません');
+            if (!silent) showToast(`国内${updatedCount}区分の最新板を取得しました (${live.fetched_at_jst})`);
           }
-        };
-        reader.readAsText(file);
-      });
+        } catch (e) {
+          if (!silent) showToast('スナップショットデータを表示中です');
+        } finally {
+          if (btn && !silent) btn.disabled = false;
+        }
+      }
+      document.getElementById('btnFetchWorkerLive').addEventListener('click', () => fetchLiveSpreadFromWorker(false));
+      document.getElementById('btnDownloadSpreadCard').addEventListener('click', exportSpreadShareCard);
+      fetchLiveSpreadFromWorker(true);
 
       // RSI listeners (1h / 4h / 1d)
       const setTf = (tf) => {
@@ -2718,6 +2252,65 @@ GMOコイン現物板スプレッド: ${gmoSp}%
       document.getElementById('closeLegalModal').addEventListener('click', closeModal);
       document.getElementById('closeLegalModalBtn').addEventListener('click', closeModal);
       modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      // Watchlist star click delegation
+      document.getElementById('rsiHeatmapGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-fav-pair]');
+        if (!btn) return;
+        toggleFavPair(btn.getAttribute('data-fav-pair'));
+      });
+
+      // Average Cost (Nanpin) listeners & presets
+      ['avgCurPrice', 'avgCurQty', 'avgAddPrice', 'avgAddYen'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', calcAvgCost);
+      });
+      document.querySelectorAll('.avg-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pair = btn.getAttribute('data-avg-preset');
+          const obj = MARKET_SNAPSHOT.rsi_pairs.find(p => p.pair === pair);
+          if (!obj) return;
+          const live = obj.last;
+          const curP = live >= 1000 ? Math.round(live * 1.12) : Number((live * 1.12).toFixed(3));
+          const defQty = pair === 'BTC_JPY' ? 0.1 : (pair === 'ETH_JPY' ? 2 : (pair === 'SOL_JPY' ? 10 : 1000));
+          document.getElementById('avgCurPrice').value = curP;
+          document.getElementById('avgCurQty').value = defQty;
+          document.getElementById('avgAddPrice').value = live;
+          calcAvgCost();
+          showToast(`${pair.replace('_', '/')} の現在値（${fmtPrice(live)}円）をセットしました`);
+        });
+      });
+      function renderAffiliateSlots() {
+        const taxSlot = document.getElementById('taxAffiliateSlot');
+        const activeTax = (AFFILIATE_LINKS.tax_tools || []).filter(t => t.url);
+        if (taxSlot && activeTax.length > 0) {
+          taxSlot.classList.remove('hidden');
+          taxSlot.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">損益計算・確定申告を自動化したい方へ</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 font-semibold">PR</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${activeTax.map(t => `<a href="${t.url}" target="_blank" rel="noopener noreferrer sponsored" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 border border-slate-200 dark:border-slate-700 text-xs font-bold text-blue-600 dark:text-blue-400 transition"><span>${t.name}</span><span class="text-[10px] font-normal text-slate-500 dark:text-slate-400 hidden sm:inline">（${t.desc}）</span><span>↗</span></a>`).join('')}
+            </div>
+          `;
+        }
+        const levSlot = document.getElementById('levAffiliateSlot');
+        const levUrl = AFFILIATE_LINKS.gmo_lev?.url || AFFILIATE_LINKS.gmo_spot?.url;
+        if (levSlot && levUrl) {
+          levSlot.classList.remove('hidden');
+          levSlot.innerHTML = `
+            <div class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 font-semibold">PR</span>
+              <span>国内の取引所レバレッジ（板取引・Maker 0%）対応口座：</span>
+            </div>
+            <a href="${levUrl}" target="_blank" rel="noopener noreferrer sponsored" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 text-blue-700 dark:text-blue-300 font-bold transition">GMOコイン公式を確認 ↗</a>
+          `;
+        }
+      }
+
+      calcAvgCost();
+      renderAffiliateSlots();
 
       // Initial render
       switchTab(initTab);

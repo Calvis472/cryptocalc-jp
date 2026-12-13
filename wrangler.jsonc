@@ -1,7 +1,10 @@
 {
   "name": "cryptocalc-jp",
+  "main": "./worker.js",
   "compatibility_date": "2026-12-13",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   }
 }

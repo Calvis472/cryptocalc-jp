@@ -1,0 +1,849 @@
+{
+  "fetched_at_jst": "2026-12-13 10:38 JST",
+  "gmo_spot": {
+    "BTC_JPY": {
+      "ask": 7724424.0,
+      "bid": 7722258.0,
+      "last": 7724227.0,
+      "maker": -0.01,
+      "taker": 0.05
+    },
+    "ETH_JPY": {
+      "ask": 236761.0,
+      "bid": 236700.0,
+      "last": 236783.0,
+      "maker": -0.01,
+      "taker": 0.05
+    },
+    "XRP_JPY": {
+      "ask": 126.25,
+      "bid": 126.24,
+      "last": 126.3,
+      "maker": -0.01,
+      "taker": 0.05
+    },
+    "DOGE_JPY": {
+      "ask": 7.733,
+      "bid": 7.731,
+      "last": 7.733,
+      "maker": -0.03,
+      "taker": 0.09
+    },
+    "SOL_JPY": {
+      "ask": 9262.0,
+      "bid": 9260.0,
+      "last": 9260.0,
+      "maker": -0.03,
+      "taker": 0.09
+    }
+  },
+  "gmo_lev": {
+    "BTC_JPY": {
+      "ask": 7724926.0,
+      "bid": 7722276.0,
+      "last": 7723262.0,
+      "maker": 0.0,
+      "taker": 0.03
+    },
+    "ETH_JPY": {
+      "ask": 236540.0,
+      "bid": 236402.0,
+      "last": 236548.0,
+      "maker": 0.0,
+      "taker": 0.03
+    },
+    "XRP_JPY": {
+      "ask": 126.128,
+      "bid": 126.084,
+      "last": 126.127,
+      "maker": 0.0,
+      "taker": 0.03
+    },
+    "DOGE_JPY": {
+      "ask": 7.729,
+      "bid": 7.725,
+      "last": 7.731,
+      "maker": 0.0,
+      "taker": 0.03
+    },
+    "SOL_JPY": {
+      "ask": 9253.0,
+      "bid": 9245.0,
+      "last": 9243.0,
+      "maker": 0.0,
+      "taker": 0.03
+    }
+  },
+  "bitbank": {
+    "BTC_JPY": {
+      "ask": 7727746.0,
+      "bid": 7726518.0,
+      "last": 7725259.0,
+      "maker": 0.0,
+      "taker": 0.1
+    },
+    "XRP_JPY": {
+      "ask": 126.326,
+      "bid": 126.325,
+      "last": 126.352,
+      "maker": -0.02,
+      "taker": 0.12
+    },
+    "ETH_JPY": {
+      "ask": 236777.0,
+      "bid": 236776.0,
+      "last": 236980.0,
+      "maker": -0.02,
+      "taker": 0.12
+    },
+    "SOL_JPY": {
+      "ask": 9269.1,
+      "bid": 9269.0,
+      "last": 9269.1,
+      "maker": -0.02,
+      "taker": 0.12
+    },
+    "DOGE_JPY": {
+      "ask": 7.74,
+      "bid": 7.739,
+      "last": 7.74,
+      "maker": -0.02,
+      "taker": 0.12
+    }
+  },
+  "bitflyer": {
+    "BTC_JPY": {
+      "ask": 7722337.0,
+      "bid": 7719322.0,
+      "last": 7722337.0,
+      "maker": 0.15,
+      "taker": 0.15
+    },
+    "ETH_JPY": {
+      "ask": 236630.0,
+      "bid": 236440.0,
+      "last": 236657.0,
+      "maker": 0.15,
+      "taker": 0.15
+    },
+    "XRP_JPY": {
+      "ask": 126.33,
+      "bid": 126.21,
+      "last": 126.13,
+      "maker": 0.15,
+      "taker": 0.15
+    }
+  },
+  "coincheck": {
+    "BTC_JPY": {
+      "ask": 7723207.0,
+      "bid": 7722639.0,
+      "last": 7722718.0,
+      "maker": 0.0,
+      "taker": 0.0
+    },
+    "ETH_JPY": {
+      "ask": 236782.0,
+      "bid": 236582.0,
+      "last": 236737.0,
+      "maker": 0.0,
+      "taker": 0.0
+    },
+    "XRP_JPY": {
+      "ask": 126.396,
+      "bid": 126.254,
+      "last": 126.267,
+      "maker": 0.0,
+      "taker": 0.0
+    },
+    "DOGE_JPY": {
+      "ask": 7.758,
+      "bid": 7.741,
+      "last": 7.758,
+      "maker": 0.0,
+      "taker": 0.0
+    }
+  },
+  "bittrade": {
+    "BTC_JPY": {
+      "ask": 7728581.0,
+      "bid": 7722051.0,
+      "last": 7723357.0,
+      "maker": 0.0,
+      "taker": 0.1
+    },
+    "ETH_JPY": {
+      "ask": 236850.0,
+      "bid": 236630.0,
+      "last": 236854.0,
+      "maker": 0.0,
+      "taker": 0.1
+    },
+    "XRP_JPY": {
+      "ask": 126.476,
+      "bid": 126.278,
+      "last": 126.476,
+      "maker": 0.0,
+      "taker": 0.1
+    },
+    "SOL_JPY": {
+      "ask": 9074.0,
+      "bid": 9038.0,
+      "last": 9065.0,
+      "maker": 0.0,
+      "taker": 0.1
+    },
+    "DOGE_JPY": {
+      "ask": 7.5799,
+      "bid": 7.5421,
+      "last": 7.5515,
+      "maker": 0.0,
+      "taker": 0.1
+    }
+  },
+  "zaif": {
+    "BTC_JPY": {
+      "ask": 7735500.0,
+      "bid": 7724790.0,
+      "last": 7723370.0,
+      "maker": 0.0,
+      "taker": 0.1
+    },
+    "ETH_JPY": {
+      "ask": 237760.0,
+      "bid": 237065.0,
+      "last": 237030.0,
+      "maker": 0.0,
+      "taker": 0.1
+    }
+  },
+  "btcbox": {
+    "BTC_JPY": {
+      "ask": 7727579.0,
+      "bid": 7727256.0,
+      "last": 7727250.0,
+      "maker": 0.05,
+      "taker": 0.05
+    },
+    "ETH_JPY": {
+      "ask": 236801.0,
+      "bid": 236800.0,
+      "last": 236830.0,
+      "maker": 0.1,
+      "taker": 0.1
+    }
+  },
+  "rsi_pairs": [
+    {
+      "pair": "BTC_JPY",
+      "name": "Bitcoin",
+      "source": "GMO",
+      "is_major": true,
+      "last": 7724926.0,
+      "rsi1h": 55.1,
+      "rsi4h": 50.6,
+      "rsi1d": 35.1,
+      "dev200": 2.08,
+      "chg1h": 0.19,
+      "chg24h": 1.81
+    },
+    {
+      "pair": "ETH_JPY",
+      "name": "Ethereum",
+      "source": "GMO",
+      "is_major": true,
+      "last": 236548.0,
+      "rsi1h": 54.0,
+      "rsi4h": 50.1,
+      "rsi1d": 38.1,
+      "dev200": 1.72,
+      "chg1h": 0.12,
+      "chg24h": 1.07
+    },
+    {
+      "pair": "XRP_JPY",
+      "name": "XRP",
+      "source": "GMO",
+      "is_major": true,
+      "last": 126.127,
+      "rsi1h": 51.5,
+      "rsi4h": 45.5,
+      "rsi1d": 35.3,
+      "dev200": 0.5,
+      "chg1h": 0.09,
+      "chg24h": 0.78
+    },
+    {
+      "pair": "SOL_JPY",
+      "name": "Solana",
+      "source": "GMO",
+      "is_major": true,
+      "last": 9243.0,
+      "rsi1h": 43.8,
+      "rsi4h": 39.0,
+      "rsi1d": 34.7,
+      "dev200": -3.12,
+      "chg1h": -0.04,
+      "chg24h": 0.15
+    },
+    {
+      "pair": "DOGE_JPY",
+      "name": "Dogecoin",
+      "source": "GMO",
+      "is_major": true,
+      "last": 7.731,
+      "rsi1h": 55.5,
+      "rsi4h": 46.6,
+      "rsi1d": 35.7,
+      "dev200": -0.07,
+      "chg1h": 0.27,
+      "chg24h": 1.31
+    },
+    {
+      "pair": "ADA_JPY",
+      "name": "Cardano",
+      "source": "GMO",
+      "is_major": true,
+      "last": 20.052,
+      "rsi1h": 45.0,
+      "rsi4h": 36.5,
+      "rsi1d": 32.7,
+      "dev200": -2.6,
+      "chg1h": 0.81,
+      "chg24h": -0.3
+    },
+    {
+      "pair": "BCH_JPY",
+      "name": "Bitcoin Cash",
+      "source": "GMO",
+      "is_major": true,
+      "last": 30031.0,
+      "rsi1h": 49.5,
+      "rsi4h": 49.4,
+      "rsi1d": 42.7,
+      "dev200": 2.85,
+      "chg1h": -0.33,
+      "chg24h": -2.5
+    },
+    {
+      "pair": "LTC_JPY",
+      "name": "Litecoin",
+      "source": "GMO",
+      "is_major": true,
+      "last": 6474.0,
+      "rsi1h": 64.3,
+      "rsi4h": 67.1,
+      "rsi1d": 48.7,
+      "dev200": 11.82,
+      "chg1h": -0.11,
+      "chg24h": 3.19
+    },
+    {
+      "pair": "SUI_JPY",
+      "name": "Sui",
+      "source": "GMO",
+      "is_major": true,
+      "last": 93.912,
+      "rsi1h": 50.9,
+      "rsi4h": 46.5,
+      "rsi1d": 36.5,
+      "dev200": -0.52,
+      "chg1h": 0.22,
+      "chg24h": 0.7
+    },
+    {
+      "pair": "AVAX_JPY",
+      "name": "Avalanche",
+      "source": "bitbank",
+      "is_major": true,
+      "last": 930.985,
+      "rsi1h": 51.0,
+      "rsi4h": 51.7,
+      "rsi1d": 38.4,
+      "dev200": 2.32,
+      "chg1h": 0.39,
+      "chg24h": 0.32
+    },
+    {
+      "pair": "APE_JPY",
+      "name": "ApeCoin",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 8.207,
+      "rsi1h": 48.6,
+      "rsi4h": 54.7,
+      "rsi1d": 38.0,
+      "dev200": 17.05,
+      "chg1h": -0.97,
+      "chg24h": 1.28
+    },
+    {
+      "pair": "ARB_JPY",
+      "name": "Arbitrum",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 15.923,
+      "rsi1h": 52.1,
+      "rsi4h": 44.8,
+      "rsi1d": 34.9,
+      "dev200": -3.61,
+      "chg1h": -0.16,
+      "chg24h": 0.1
+    },
+    {
+      "pair": "ASTR_JPY",
+      "name": "Astar",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 0.583,
+      "rsi1h": 45.6,
+      "rsi4h": 42.2,
+      "rsi1d": 33.5,
+      "dev200": -1.0,
+      "chg1h": 0.17,
+      "chg24h": -2.02
+    },
+    {
+      "pair": "ATOM_JPY",
+      "name": "Cosmos",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 161.983,
+      "rsi1h": 50.0,
+      "rsi4h": 44.6,
+      "rsi1d": 31.1,
+      "dev200": -5.4,
+      "chg1h": 0.0,
+      "chg24h": -0.99
+    },
+    {
+      "pair": "AXS_JPY",
+      "name": "Axie Infinity",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 81.733,
+      "rsi1h": 34.0,
+      "rsi4h": 40.4,
+      "rsi1d": 30.7,
+      "dev200": -1.33,
+      "chg1h": 0.0,
+      "chg24h": 0.3
+    },
+    {
+      "pair": "BAT_JPY",
+      "name": "Basic Attention",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 9.35,
+      "rsi1h": 57.6,
+      "rsi4h": 51.2,
+      "rsi1d": 29.6,
+      "dev200": -0.94,
+      "chg1h": 0.0,
+      "chg24h": 3.3
+    },
+    {
+      "pair": "BNB_JPY",
+      "name": "BNB",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 72943.0,
+      "rsi1h": 57.2,
+      "rsi4h": 50.8,
+      "rsi1d": 32.8,
+      "dev200": 1.31,
+      "chg1h": 0.0,
+      "chg24h": 0.88
+    },
+    {
+      "pair": "BOBA_JPY",
+      "name": "Boba Network",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 1.708,
+      "rsi1h": 41.9,
+      "rsi4h": 47.6,
+      "rsi1d": 27.6,
+      "dev200": 0.64,
+      "chg1h": 0.0,
+      "chg24h": -1.39
+    },
+    {
+      "pair": "CHZ_JPY",
+      "name": "Chiliz",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 1.109,
+      "rsi1h": 43.9,
+      "rsi4h": 43.2,
+      "rsi1d": 27.2,
+      "dev200": -2.3,
+      "chg1h": 0.0,
+      "chg24h": -0.27
+    },
+    {
+      "pair": "CYBER_JPY",
+      "name": "Cyber",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 26.99,
+      "rsi1h": 39.3,
+      "rsi4h": 36.5,
+      "rsi1d": 35.9,
+      "dev200": -0.47,
+      "chg1h": -0.04,
+      "chg24h": -2.42
+    },
+    {
+      "pair": "DAI_JPY",
+      "name": "Dai",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 161.35,
+      "rsi1h": 48.8,
+      "rsi4h": 56.9,
+      "rsi1d": 66.0,
+      "dev200": 0.23,
+      "chg1h": 0.0,
+      "chg24h": -0.09
+    },
+    {
+      "pair": "DOT_JPY",
+      "name": "Polkadot",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 87.88,
+      "rsi1h": 54.8,
+      "rsi4h": 50.7,
+      "rsi1d": 32.2,
+      "dev200": 3.01,
+      "chg1h": -0.14,
+      "chg24h": 0.4
+    },
+    {
+      "pair": "ENJ_JPY",
+      "name": "Enjin Coin",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 4.567,
+      "rsi1h": 100.0,
+      "rsi4h": 100.0,
+      "rsi1d": 44.4,
+      "dev200": -0.0,
+      "chg1h": 0.0,
+      "chg24h": 0.0
+    },
+    {
+      "pair": "FLR_JPY",
+      "name": "Flare",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 0.694,
+      "rsi1h": 58.3,
+      "rsi4h": 64.9,
+      "rsi1d": 42.7,
+      "dev200": 8.01,
+      "chg1h": -0.29,
+      "chg24h": 6.12
+    },
+    {
+      "pair": "GALA_JPY",
+      "name": "Gala",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 0.183,
+      "rsi1h": 51.9,
+      "rsi4h": 41.9,
+      "rsi1d": 37.7,
+      "dev200": -2.49,
+      "chg1h": 0.55,
+      "chg24h": -0.54
+    },
+    {
+      "pair": "GRT_JPY",
+      "name": "The Graph",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 2.327,
+      "rsi1h": 60.1,
+      "rsi4h": 48.6,
+      "rsi1d": 40.3,
+      "dev200": -0.28,
+      "chg1h": 1.44,
+      "chg24h": 0.95
+    },
+    {
+      "pair": "IMX_JPY",
+      "name": "Immutable",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 11.389,
+      "rsi1h": 50.0,
+      "rsi4h": 41.8,
+      "rsi1d": 27.5,
+      "dev200": -4.13,
+      "chg1h": 0.0,
+      "chg24h": -0.27
+    },
+    {
+      "pair": "KLAY_JPY",
+      "name": "Kaia",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 3.9338,
+      "rsi1h": 54.5,
+      "rsi4h": 55.0,
+      "rsi1d": 40.8,
+      "dev200": 2.2,
+      "chg1h": -6.34,
+      "chg24h": 4.9
+    },
+    {
+      "pair": "LINK_JPY",
+      "name": "Chainlink",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 1161.399,
+      "rsi1h": 50.3,
+      "rsi4h": 44.4,
+      "rsi1d": 31.9,
+      "dev200": -2.15,
+      "chg1h": 0.11,
+      "chg24h": -0.99
+    },
+    {
+      "pair": "LPT_JPY",
+      "name": "LPT",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 138.95,
+      "rsi1h": 46.3,
+      "rsi4h": 44.5,
+      "rsi1d": 34.4,
+      "dev200": -3.8,
+      "chg1h": 1.14,
+      "chg24h": -3.75
+    },
+    {
+      "pair": "MANA_JPY",
+      "name": "Decentraland",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 8.06,
+      "rsi1h": 41.0,
+      "rsi4h": 40.8,
+      "rsi1d": 37.8,
+      "dev200": 0.16,
+      "chg1h": 0.0,
+      "chg24h": -0.24
+    },
+    {
+      "pair": "MASK_JPY",
+      "name": "Mask Network",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 36.0,
+      "rsi1h": 31.4,
+      "rsi4h": 38.7,
+      "rsi1d": 32.2,
+      "dev200": -3.4,
+      "chg1h": 0.0,
+      "chg24h": -2.7
+    },
+    {
+      "pair": "MATIC_JPY",
+      "name": "Polygon",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 57.383,
+      "rsi1h": 100.0,
+      "rsi4h": 100.0,
+      "rsi1d": 100.0,
+      "dev200": 0.0,
+      "chg1h": 0.0,
+      "chg24h": 0.0
+    },
+    {
+      "pair": "MKR_JPY",
+      "name": "Maker",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 259371.0,
+      "rsi1h": 100.0,
+      "rsi4h": 100.0,
+      "rsi1d": 51.2,
+      "dev200": 0.0,
+      "chg1h": 0.0,
+      "chg24h": 0.0
+    },
+    {
+      "pair": "MONA_JPY",
+      "name": "Monacoin",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 7.626,
+      "rsi1h": 39.0,
+      "rsi4h": 52.4,
+      "rsi1d": 46.5,
+      "dev200": 3.64,
+      "chg1h": -0.01,
+      "chg24h": -1.29
+    },
+    {
+      "pair": "OAS_JPY",
+      "name": "Oasys",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 0.018,
+      "rsi1h": 36.1,
+      "rsi4h": 23.6,
+      "rsi1d": 17.8,
+      "dev200": -17.77,
+      "chg1h": -5.26,
+      "chg24h": -18.18
+    },
+    {
+      "pair": "OMG_JPY",
+      "name": "OMG Network",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 6.088,
+      "rsi1h": 51.0,
+      "rsi4h": 54.6,
+      "rsi1d": 49.9,
+      "dev200": 6.56,
+      "chg1h": 7.03,
+      "chg24h": -2.28
+    },
+    {
+      "pair": "OP_JPY",
+      "name": "Optimism",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 9.929,
+      "rsi1h": 55.0,
+      "rsi4h": 46.9,
+      "rsi1d": 33.8,
+      "dev200": -1.93,
+      "chg1h": 1.42,
+      "chg24h": -0.1
+    },
+    {
+      "pair": "POL_JPY",
+      "name": "Polygon",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 10.085,
+      "rsi1h": 53.8,
+      "rsi4h": 51.3,
+      "rsi1d": 34.5,
+      "dev200": 1.86,
+      "chg1h": -0.05,
+      "chg24h": -0.17
+    },
+    {
+      "pair": "QTUM_JPY",
+      "name": "Qtum",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 91.577,
+      "rsi1h": 46.8,
+      "rsi4h": 45.3,
+      "rsi1d": 40.0,
+      "dev200": 0.26,
+      "chg1h": 0.0,
+      "chg24h": 0.5
+    },
+    {
+      "pair": "RENDER_JPY",
+      "name": "Render",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 171.445,
+      "rsi1h": 49.7,
+      "rsi4h": 44.5,
+      "rsi1d": 35.3,
+      "dev200": -0.51,
+      "chg1h": 0.0,
+      "chg24h": -0.03
+    },
+    {
+      "pair": "RNDR_JPY",
+      "name": "RNDR",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 1337.808,
+      "rsi1h": 100.0,
+      "rsi4h": 100.0,
+      "rsi1d": 100.0,
+      "dev200": 0.0,
+      "chg1h": 0.0,
+      "chg24h": 0.0
+    },
+    {
+      "pair": "SAND_JPY",
+      "name": "The Sandbox",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 4.511,
+      "rsi1h": 41.1,
+      "rsi4h": 41.9,
+      "rsi1d": 33.9,
+      "dev200": -0.99,
+      "chg1h": 0.0,
+      "chg24h": -1.49
+    },
+    {
+      "pair": "SKY_JPY",
+      "name": "SKY",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 6.7862,
+      "rsi1h": 60.6,
+      "rsi4h": 49.2,
+      "rsi1d": 40.8,
+      "dev200": -2.38,
+      "chg1h": 0.11,
+      "chg24h": 4.37
+    },
+    {
+      "pair": "TRX_JPY",
+      "name": "TRON",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 44.182,
+      "rsi1h": 70.5,
+      "rsi4h": 63.6,
+      "rsi1d": 40.8,
+      "dev200": 2.82,
+      "chg1h": 0.05,
+      "chg24h": 1.61
+    },
+    {
+      "pair": "XLM_JPY",
+      "name": "Stellar",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 19.911,
+      "rsi1h": 51.8,
+      "rsi4h": 55.1,
+      "rsi1d": 46.9,
+      "dev200": 3.79,
+      "chg1h": -0.09,
+      "chg24h": 0.34
+    },
+    {
+      "pair": "XYM_JPY",
+      "name": "Symbol",
+      "source": "bitbank",
+      "is_major": false,
+      "last": 0.353,
+      "rsi1h": 40.9,
+      "rsi4h": 53.5,
+      "rsi1d": 49.4,
+      "dev200": 4.56,
+      "chg1h": -0.28,
+      "chg24h": 0.28
+    }
+  ]
+}
